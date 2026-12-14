@@ -21,6 +21,8 @@ const props = {
   bgfps: P('背景帧率 Background FPS', 'slider', 30, { min: 10, max: 60, step: 5 }),
   uiscale: P('界面缩放 UI scale', 'slider', 1, { min: 0.7, max: 1.3, step: 0.05, precision: 2 }),
   reserve: P('左侧留给桌面图标 (px) Left space for icons', 'slider', 150, { min: 28, max: 600, step: 2 }),
+  bottom: P('底部留给任务栏 (px) Bottom space for taskbar', 'slider', 48, { min: 0, max: 200, step: 2 }),
+  editlayout: P('布局编辑模式（拖动调整每个框）Edit layout', 'bool', false),
   workstart: P('上班时间 Work start (HH:MM)', 'textinput', '09:00'),
   workend: P('下班时间 Work end', 'textinput', '18:00'),
   lunchstart: P('午休开始 Lunch start', 'textinput', '12:00'),

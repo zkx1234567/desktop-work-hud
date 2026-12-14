@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- 舞台 ---------- */
 #stage{position:absolute;left:0;top:0;height:1080px;transform-origin:0 0;transform:scale(var(--s))}
-#grid{position:absolute;left:var(--reserve);right:28px;top:28px;bottom:52px;display:grid;grid-template-columns:450px 1fr 430px;gap:20px}
+#grid{position:absolute;left:var(--reserve);right:28px;top:28px;bottom:calc(var(--bot,16px) + 36px);display:grid;grid-template-columns:450px 1fr 430px;gap:20px}
 .layout-wide #grid{left:28px}
 .col{display:flex;flex-direction:column;gap:20px;min-height:0;min-width:0}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -303,7 +303,7 @@ h2 .lnk:hover{color:var(--fg);background:rgba(var(--line),.08)}
 .sub{font-size:11px;color:var(--fg3);margin-bottom:5px}
 
 /* ---------- 底栏 / 提示 ---------- */
-#foot{position:absolute;left:var(--reserve);right:28px;bottom:16px;display:flex;gap:18px;font-size:12px;color:var(--fg3);align-items:center}
+#foot{position:absolute;left:var(--reserve);right:28px;bottom:var(--bot,16px);display:flex;gap:18px;font-size:12px;color:var(--fg3);align-items:center}
 .layout-wide #foot{left:28px}
 #conn{display:flex;align-items:center;gap:6px;white-space:nowrap}
 #conn .dot{width:7px;height:7px}
@@ -550,7 +550,29 @@ h2{font:600 11px/16px var(--sans);letter-spacing:1.4px;color:rgba(255,255,255,.5
 .shots{min-width:0}
 .shot{min-width:0;width:100%}
 .v-memo .tape{left:auto;right:14px;top:-7px;transform:rotate(4deg)}
-#tip.install{color:rgb(var(--warn));opacity:1}
-#tip.install{display:flex;justify-content:flex-end;align-items:center;gap:10px;overflow:visible}
-#tip .dl{font:inherit;font-size:12px;color:#fff;background:rgb(var(--accent));border:0;border-radius:999px;padding:4px 12px;cursor:pointer;box-shadow:0 2px 10px rgba(var(--accent),.45)}
-#tip .dl:hover{filter:brightness(1.1)}
+
+/* ---------- 左上角：未安装本机服务提示 ---------- */
+.install{flex:none;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:16px;font-size:12.5px;line-height:1.45;
+  color:rgb(var(--warn));background:rgba(var(--panel),calc(var(--panel-a) * .9));border:1px solid rgba(var(--warn),.35);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.install[hidden]{display:none}
+.install span{flex:1;min-width:0}
+.install .dl{flex:none;font:inherit;font-size:12.5px;font-weight:600;color:#fff;background:rgb(var(--accent));border:0;border-radius:999px;padding:6px 14px;cursor:pointer;box-shadow:0 2px 12px rgba(var(--accent),.45)}
+.install .dl:hover{filter:brightness(1.12)}
+
+/* ---------- 布局编辑 ---------- */
+.editbtn{font:inherit;font-size:12px;color:var(--fg3);background:none;border:0;padding:0;cursor:pointer;opacity:.75}
+.editbtn:hover{opacity:1;color:var(--fg)}
+#lay{position:absolute;inset:0;pointer-events:none;z-index:40}
+.rz{position:absolute;pointer-events:auto;border-radius:7px;display:flex;align-items:center;justify-content:center}
+.rz-h{cursor:ns-resize}.rz-v{cursor:ew-resize}
+.rz::after{content:"";background:rgba(var(--accent),.85);border-radius:3px;box-shadow:0 0 0 3px rgba(var(--accent),.18)}
+.rz-h::after{width:64px;height:5px}.rz-v::after{width:5px;height:64px}
+.rz:hover,.rz.on{background:rgba(var(--accent),.18)}
+.rz-size{position:absolute;transform:translateX(-100%);font:600 11px/1 var(--mono,monospace);color:rgb(var(--accent));background:rgba(var(--panel),.85);padding:3px 6px;border-radius:6px}
+body.editing #grid .col>[id]:not(#install){outline:1.5px dashed rgba(var(--accent),.7);outline-offset:3px}
+#edbar{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:41;display:flex;gap:10px;align-items:center;padding:8px 10px 8px 16px;border-radius:999px;
+  font-size:13px;color:var(--fg);background:rgba(var(--panel),.92);border:1px solid rgba(var(--accent),.45);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#edbar[hidden]{display:none}
+#edbar button{font:inherit;font-size:12.5px;border:1px solid rgba(var(--line),.2);background:transparent;color:var(--fg);border-radius:999px;padding:4px 12px;cursor:pointer}
+#edbar button.pri{background:rgb(var(--accent));border-color:transparent;color:#fff}

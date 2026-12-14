@@ -9,7 +9,7 @@ const DEMO_RAW = window.DESK_DEMO || null;
 /* ---------------- 状态与配置 ---------------- */
 const P = {                      // 可被 WE 属性覆盖
   theme: 'auto', lang: 'zh', accent: '122,162,255', bgimage: '', bgdim: 0.45, panelopacity: 0.62,
-  uiscale: 1, reserve: 150, glass: true, animbg: false, demo: false, port: 8996,
+  uiscale: 1, reserve: 150, bottom: 48, glass: true, animbg: false, demo: false, port: 8996,
   workstart: '09:00', workend: '18:00', lunchstart: '12:00', lunchend: '13:30', workdays: 5,
   focusmin: 25, breakmin: 5, reminders: true, flute: 66, bgfps: 30,
   show: { calendar: true, todo: true, office: true, agents: true, weather: true, focus: true, mail: true, system: true, files: true },
@@ -81,8 +81,16 @@ function setConn() {
   const c = $('#conn');
   c.className = S.live ? 'live' : 'off';
   c.innerHTML = `<i class="dot"></i>${esc(S.live ? t('status.live') : (P.demo ? t('status.demo') : t('status.offline')))}`;
-  const tip = $('#tip'), need = !S.live && !P.demo;
-  if (need !== tip.classList.contains('install')) { tip.classList.toggle('install', need); if (need) { tip.textContent = '⚙ ' + t('status.install') + ' '; const b = document.createElement('button'); b.className = 'dl'; b.textContent = t('status.copyLink'); b.onclick = copyDownload; tip.appendChild(b); } else nextTip(); }
+  const box = $('#install'), need = !S.live && !P.demo;
+  if (need === box.hidden || box.dataset.lang !== P.lang) {
+    box.hidden = !need; box.dataset.lang = P.lang; box.textContent = '';
+    if (need) {
+      const s = document.createElement('span'); s.textContent = t('status.install');
+      const b = document.createElement('button'); b.className = 'dl'; b.textContent = t('status.copyLink'); b.onclick = copyDownload;
+      box.append(s, b);
+    }
+    placeHandles();
+  }
 }
 function useDemo() {
   S.live = false; S.data = demoSnapshot(); setConn(); renderAll();
@@ -569,8 +577,92 @@ async function copyDownload(e) {
 let tipI = Math.floor(Math.random() * 100);
 function nextTip() {
   const tips = tl('tips'); if (!Array.isArray(tips) || !tips.length) return;
-  const el = $('#tip'); if (el.classList.contains('install')) return; el.style.opacity = 0;
+  const el = $('#tip'); el.style.opacity = 0;
   setTimeout(() => { el.textContent = '💡 ' + tips[tipI++ % tips.length]; el.style.opacity = 1; }, 600);
+}
+
+/* ---------------- 布局编辑：拖动面板之间的分隔线调整每个框 ----------------
+   列宽 c1/c3（中列自适应），面板高度 h[id]（每列有一个"填充"面板吸收剩余空间），天气/专注左右比例 split */
+const L = Object.assign({ h: {} }, store.get('layout', {}));
+const FILL = { c1: 'p-cal', c2: 'p-agents', c3: 'p-mail' };
+const ED = { on: false };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function applyLayout() {
+  $('#grid').style.gridTemplateColumns = `${L.c1 || 450}px minmax(300px,1fr) ${L.c3 || 430}px`;
+  for (const col of document.querySelectorAll('#grid .col')) {
+    const fill = FILL[[...col.classList].find(c => FILL[c])];
+    for (const el of col.children) {
+      if (!el.id || el.id === 'install') continue;
+      const h = el.id !== fill && L.h[el.id];
+      el.style.flex = h ? `0 0 ${h}px` : '';
+      el.style.maxHeight = h ? 'none' : '';
+    }
+  }
+  $('#p-row2').style.gridTemplateColumns = L.split ? `${L.split}fr ${1 - L.split}fr` : '';
+}
+const saveLayout = () => store.set('layout', L);
+function placeHandles() {
+  const lay = $('#lay'); lay.textContent = '';
+  document.body.classList.toggle('editing', ED.on);
+  $('#edbar').hidden = !ED.on;
+  if (!ED.on) return;
+  const s = +getComputedStyle(document.documentElement).getPropertyValue('--s') || 1;
+  const sr = $('#stage').getBoundingClientRect();
+  const R = el => { const r = el.getBoundingClientRect(); return { l: (r.left - sr.left) / s, t: (r.top - sr.top) / s, r: (r.right - sr.left) / s, b: (r.bottom - sr.top) / s, w: r.width / s, h: r.height / s }; };
+  const vis = el => el.offsetParent !== null && !el.hidden;
+  function handle(kind, x, y, w, h, onMove) {
+    const d = document.createElement('div'); d.className = 'rz rz-' + kind;
+    Object.assign(d.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+    d.onpointerdown = e => {
+      e.preventDefault(); e.stopPropagation(); d.setPointerCapture(e.pointerId); d.classList.add('on');
+      const x0 = e.clientX, y0 = e.clientY, fin = onMove();
+      d.onpointermove = ev => fin((ev.clientX - x0) / s, (ev.clientY - y0) / s);
+      d.onpointerup = d.onpointercancel = () => { d.onpointermove = null; saveLayout(); placeHandles(); };
+    };
+    lay.appendChild(d);
+  }
+  const grid = R($('#grid'));
+  // 每列：相邻面板之间的横向分隔线
+  for (const col of document.querySelectorAll('#grid .col')) {
+    const fill = FILL[[...col.classList].find(c => FILL[c])], cr = R(col);
+    const items = [...col.children].filter(el => el.id && el.id !== 'install' && vis(el));
+    for (let i = 0; i < items.length - 1; i++) {
+      const A = items[i], B = items[i + 1], a = R(A), b = R(B);
+      const tgt = A.id === fill ? B : A, sign = tgt === A ? 1 : -1;
+      handle('h', cr.l, (a.b + b.t) / 2 - 10, cr.w, 20, () => {
+        const h0 = R(tgt).h, max = cr.h - 120;
+        return (dx, dy) => { L.h[tgt.id] = Math.round(clamp(h0 + sign * dy, 70, max)); applyLayout(); };
+      });
+    }
+    // 每个面板角上显示尺寸
+    for (const el of [...col.children].filter(el => el.id && vis(el))) {
+      const r = R(el), tag = document.createElement('div'); tag.className = 'rz-size';
+      tag.textContent = Math.round(r.w) + ' × ' + Math.round(r.h); tag.style.left = (r.r - 8) + 'px'; tag.style.top = (r.t + 6) + 'px';
+      lay.appendChild(tag);
+    }
+  }
+  // 列与列之间的竖向分隔线
+  const [c1, c2, c3] = [...document.querySelectorAll('#grid .col')].map(R);
+  handle('v', (c1.r + c2.l) / 2 - 10, grid.t, 20, grid.h, () => { const w0 = c1.w; return dx => { L.c1 = Math.round(clamp(w0 + dx, 300, 900)); applyLayout(); }; });
+  handle('v', (c2.r + c3.l) / 2 - 10, grid.t, 20, grid.h, () => { const w0 = c3.w; return dx => { L.c3 = Math.round(clamp(w0 - dx, 300, 900)); applyLayout(); }; });
+  // 天气 | 专注 左右比例
+  const wt = $('#p-weather'), fo = $('#p-focus');
+  if (vis(wt) && vis(fo)) {
+    const a = R(wt), b = R(fo);
+    handle('v', (a.r + b.l) / 2 - 10, a.t, 20, a.h, () => { const w0 = a.w, tot = a.w + b.w; return dx => { L.split = +clamp((w0 + dx) / tot, 0.25, 0.75).toFixed(3); applyLayout(); }; });
+  }
+}
+function setEdit(on) {
+  ED.on = on;
+  $('#edbar').textContent = '';
+  if (on) {
+    const s = document.createElement('span'); s.textContent = t('layout.hint');
+    const r = document.createElement('button'); r.textContent = t('layout.reset');
+    r.onclick = () => { for (const k of Object.keys(L)) delete L[k]; L.h = {}; saveLayout(); applyLayout(); requestAnimationFrame(placeHandles); };
+    const d = document.createElement('button'); d.className = 'pri'; d.textContent = t('layout.done'); d.onclick = () => setEdit(false);
+    $('#edbar').append(s, r, d);
+  }
+  requestAnimationFrame(placeHandles);
 }
 
 /* ---------------- 外观 / 缩放 ---------------- */
@@ -587,6 +679,8 @@ function applyLook() {
   root.style.setProperty('--gk', (+P.panelopacity / .62).toFixed(3));
   root.style.setProperty('--bgdim', P.bgdim);
   root.style.setProperty('--reserve', Math.max(28, +P.reserve) + 'px');
+  root.style.setProperty('--bot', clamp(+P.bottom || 0, 0, 300) + 'px');
+  $('#editbtn').textContent = '⇲ ' + t('layout.edit');
   const bg = $('#bg'), img = $('#bg .bg-img');
   if (P.bgimage) { img.style.backgroundImage = `url("${P.bgimage}")`; bg.classList.add('has-img'); } else bg.classList.remove('has-img');
   body.classList.toggle('bgimg', !!P.bgimage);
@@ -601,6 +695,7 @@ function fit() {
   document.documentElement.style.setProperty('--s', s);
   st.style.width = (innerWidth / s) + 'px';
   st.style.height = (innerHeight / s) + 'px';
+  requestAnimationFrame(placeHandles);
 }
 addEventListener('resize', fit);
 
@@ -610,12 +705,13 @@ window.wallpaperPropertyListener = {
   applyUserProperties(p) {
     const v = k => p[k] && p[k].value;
     let reconnect = false, look = false;
-    const map = { flute: 'flute', bgfps: 'bgfps', theme: 'theme', lang: 'lang', bgdim: 'bgdim', panelopacity: 'panelopacity', uiscale: 'uiscale', reserve: 'reserve', glass: 'glass', animbg: 'animbg',
+    const map = { flute: 'flute', bgfps: 'bgfps', theme: 'theme', lang: 'lang', bgdim: 'bgdim', panelopacity: 'panelopacity', uiscale: 'uiscale', reserve: 'reserve', bottom: 'bottom', glass: 'glass', animbg: 'animbg',
       workstart: 'workstart', workend: 'workend', lunchstart: 'lunchstart', lunchend: 'lunchend', workdays: 'workdays', focusmin: 'focusmin', breakmin: 'breakmin', reminders: 'reminders' };
     for (const k in map) if (p[k]) { P[map[k]] = p[k].value; look = true; }
     if (p.accent) { P.accent = rgbProp(v('accent')); look = true; }
     if (p.bgimage) { P.bgimage = v('bgimage') ? 'file:///' + decodeURIComponent(v('bgimage')) : ''; look = true; }
     if (p.demo) { P.demo = !!v('demo'); reconnect = true; }
+    if (p.editlayout) setEdit(!!v('editlayout'));
     if (p.port) { P.port = parseInt(v('port'), 10) || 8996; reconnect = true; }
     for (const k in P.show) if (p['show_' + k]) { P.show[k] = !!p['show_' + k].value; look = true; }
     if (p.focusmin && !F.running && F.mode === 'work') F.left = P.focusmin * 60;
@@ -626,9 +722,13 @@ window.wallpaperPropertyListener = {
 
 /* ---------------- 启动 ---------------- */
 if (qs.has('demo')) P.demo = true;
+if (qs.has('edit')) setTimeout(() => setEdit(true), 300);
 if (qs.has('lang')) P.lang = qs.get('lang');
 if (qs.has('theme')) P.theme = qs.get('theme');
 if (qs.has('reserve')) P.reserve = +qs.get('reserve');
+if (qs.has('bottom')) P.bottom = +qs.get('bottom');
+$('#editbtn').onclick = () => setEdit(!ED.on);
+applyLayout();
 applyLook();
 S.data = demoSnapshot();
 renderAll(); setConn();

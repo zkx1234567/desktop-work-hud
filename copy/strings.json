@@ -200,7 +200,11 @@
     "status.install": "正在显示演示数据 · 装上本机服务即可显示你自己的文档、邮件和 Agent 进度",
     "status.copyLink": "复制下载链接",
     "status.copied": "下载链接已复制：粘贴到浏览器地址栏回车即可下载，解压后双击 setup.cmd",
-    "status.copyFail": "复制失败，请在浏览器打开："
+    "status.copyFail": "复制失败，请在浏览器打开：",
+    "layout.edit": "调整布局",
+    "layout.hint": "拖动蓝色分隔线调整每个框的高度和列宽，自动保存",
+    "layout.reset": "恢复默认",
+    "layout.done": "完成"
   },
   "en": {
     "app.title": "DeskHUD",
@@ -403,6 +407,10 @@
     "status.install": "Showing demo data · install the local service to show your own documents, mail and agents",
     "status.copyLink": "Copy download link",
     "status.copied": "Link copied — paste it into your browser to download, unzip, then double-click setup.cmd",
-    "status.copyFail": "Copy failed, open this in your browser: "
+    "status.copyFail": "Copy failed, open this in your browser: ",
+    "layout.edit": "Edit layout",
+    "layout.hint": "Drag the blue dividers to resize panels and columns — saved automatically",
+    "layout.reset": "Reset",
+    "layout.done": "Done"
   }
 }

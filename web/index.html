@@ -14,6 +14,7 @@
   <div id="grid">
     <!-- 左列：时间 / 日程 / 待办 -->
     <section class="col c1">
+      <div class="install" id="install" hidden></div>
       <div class="panel p-clock" id="p-clock"></div>
       <div class="panel p-cal" id="p-cal" data-mod="calendar"></div>
       <div class="panel p-todo" id="p-todo" data-mod="todo"></div>
@@ -27,7 +28,7 @@
 
     <!-- 右列：天气系统 / 邮件 / 文件 / 专注 -->
     <section class="col c3">
-      <div class="row2">
+      <div class="row2" id="p-row2">
         <div class="panel p-weather" id="p-weather" data-mod="weather"></div>
         <div class="panel p-focus" id="p-focus" data-mod="focus"></div>
       </div>
@@ -36,7 +37,9 @@
       <div class="panel p-files" id="p-files" data-mod="files"></div>
     </section>
   </div>
-  <footer id="foot"><span id="conn"></span><span id="tip"></span></footer>
+  <footer id="foot"><span id="conn"></span><button id="editbtn" class="editbtn"></button><span id="tip"></span></footer>
+  <div id="lay"></div>
+  <div id="edbar" hidden></div>
   <div id="toast"></div>
 </div>
 
