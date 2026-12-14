@@ -40,7 +40,7 @@ const props = {
   show_focus: P('显示：番茄钟 Focus', 'bool', true),
   show_system: P('显示：系统 System', 'bool', true),
   show_files: P('显示：下载/截图 Files', 'bool', true),
-  demo: P('演示模式（不连本机服务）Demo mode', 'bool', false),
+  demo: P('显示演示数据（仅预览效果）Show demo data', 'bool', false),
   port: P('本机服务端口 Service port', 'textinput', '8996'),
 };
 const pj = { file: 'index.html', type: 'web', title: '工位 DeskHUD · 办公桌面', preview: 'preview.jpg',

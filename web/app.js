@@ -81,16 +81,30 @@ function setConn() {
   const c = $('#conn');
   c.className = S.live ? 'live' : 'off';
   c.innerHTML = `<i class="dot"></i>${esc(S.live ? t('status.live') : (P.demo ? t('status.demo') : t('status.offline')))}`;
-  const box = $('#install'), need = !S.live && !P.demo;
-  if (need === box.hidden || box.dataset.lang !== P.lang) {
-    box.hidden = !need; box.dataset.lang = P.lang; box.textContent = '';
-    if (need) {
-      const s = document.createElement('span'); s.textContent = t('status.install');
-      const b = document.createElement('button'); b.className = 'dl'; b.textContent = t('status.copyLink'); b.onclick = copyDownload;
-      box.append(s, b);
-    }
-    placeHandles();
-  }
+  const need = !S.live && !P.demo && S.tried;
+  document.body.classList.toggle('onboarding', need);
+  const ob = $('#onboard');
+  if (need && (ob.hidden || ob.dataset.lang !== P.lang)) renderOnboard();
+  ob.hidden = !need;
+  $('#install').hidden = true;
+  placeHandles();
+}
+/* 未连接本机服务时的引导卡：连接步骤 + 教程（不显示演示数据） */
+const TUTORIAL_URL = 'https://github.com/zkx1234567/deskhud#readme';
+function renderOnboard() {
+  const ob = $('#onboard'); ob.dataset.lang = P.lang;
+  const steps = [1, 2, 3, 4].map(i => `<li><i>${i}</i><div><b>${esc(t('onb.s' + i))}</b><span>${esc(t('onb.s' + i + 'd'))}</span>${i === 1 ? `<button class="dl" data-act="dl">${esc(t('status.copyLink'))}</button>` : ''}</div></li>`).join('');
+  ob.innerHTML = `<div class="onb">
+    <div class="onb-hd"><span class="onb-ico">⌁</span><div><h2>${esc(t('onb.title'))}</h2><p>${esc(t('onb.lead'))}</p></div></div>
+    <ol>${steps}</ol>
+    <div class="onb-ft">
+      <div><b>${esc(t('onb.tutorial'))}</b><span>${esc(t('onb.tutorialDesc'))}</span><button class="ghost" data-act="tut">${esc(t('onb.copyTutorial'))}</button></div>
+      <div><b>${esc(t('onb.demo'))}</b><span>${esc(t('onb.demoDesc'))}</span></div>
+    </div>
+    <div class="onb-wait"><i class="dot"></i>${esc(t('onb.waiting', { port: P.port }))}</div>
+  </div>`;
+  ob.querySelector('[data-act="dl"]').onclick = copyDownload;
+  ob.querySelector('[data-act="tut"]').onclick = e => copyText(e, TUTORIAL_URL);
 }
 function useDemo() {
   S.live = false; S.data = demoSnapshot(); setConn(); renderAll();
@@ -108,10 +122,12 @@ async function connect() {
     for (const k of ['office', 'mail', 'agents', 'calendar', 'todo', 'system', 'weather', 'files']) {
       es.addEventListener(k, e => { try { S.data[k] = JSON.parse(e.data); render(k); } catch {} });
     }
-    es.onerror = () => { if (es.readyState === 2) { S.es = null; S.live = false; setConn(); S.retry = setTimeout(connect, 10000); } };
+    es.onerror = () => { if (es.readyState === 2) { S.es = null; S.retry = setTimeout(connect, 3000); } };
   } catch {
-    if (!S.data || S.live) useDemo();
-    S.retry = setTimeout(connect, 10000);
+    S.tried = true;
+    if (S.live || !S.data || Object.keys(S.data).length) { S.live = false; S.data = {}; renderAll(); }
+    setConn();
+    S.retry = setTimeout(connect, 5000);
   }
 }
 async function post(path, body) {
@@ -559,8 +575,10 @@ function reminders() {
 
 /* 本机服务下载链接：复制到剪贴板（WE 里 navigator.clipboard 不一定可用，退回 execCommand），浏览器里顺带打开 */
 const DL_URL = 'https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip';
-async function copyDownload(e) {
+const copyDownload = e => copyText(e, DL_URL);
+async function copyText(e, URL_) {
   e.stopPropagation();
+  const DL_URL = URL_;
   let ok = false;
   try { await navigator.clipboard.writeText(DL_URL); ok = true; } catch {}
   if (!ok) {
@@ -569,7 +587,7 @@ async function copyDownload(e) {
     try { ok = document.execCommand('copy'); } catch {}
     ta.remove();
   }
-  toast(ok ? t('status.copied') : t('status.copyFail') + DL_URL);
+  toast(ok ? (DL_URL === TUTORIAL_URL ? t('onb.tutCopied') : t('status.copied')) : t('status.copyFail') + DL_URL);
   if (!window.wallpaperRegisterAudioListener) { try { window.open(DL_URL, '_blank', 'noopener'); } catch {} }
 }
 
@@ -730,7 +748,7 @@ if (qs.has('bottom')) P.bottom = +qs.get('bottom');
 $('#editbtn').onclick = () => setEdit(!ED.on);
 applyLayout();
 applyLook();
-S.data = demoSnapshot();
+S.data = P.demo ? demoSnapshot() : {};
 renderAll(); setConn();
 connect();
 setInterval(() => { renderClock(); if (F.running) renderFocus(); }, 1000);

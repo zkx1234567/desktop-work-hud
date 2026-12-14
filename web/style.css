@@ -576,3 +576,36 @@ body.editing #grid .col>[id]:not(#install){outline:1.5px dashed rgba(var(--accen
 #edbar[hidden]{display:none}
 #edbar button{font:inherit;font-size:12.5px;border:1px solid rgba(var(--line),.2);background:transparent;color:var(--fg);border-radius:999px;padding:4px 12px;cursor:pointer}
 #edbar button.pri{background:rgb(var(--accent));border-color:transparent;color:#fff}
+
+/* ---------- 未连接：引导卡（默认不显示演示数据） ---------- */
+body.onboarding #grid .col>[id]:not(#p-clock){visibility:hidden}
+body.onboarding #editbtn{display:none}
+#onboard{position:absolute;left:calc(var(--reserve) + 470px);right:28px;top:28px;bottom:calc(var(--bot,16px) + 36px);display:flex;align-items:center;justify-content:center;z-index:30}
+.layout-wide #onboard{left:498px}
+#onboard[hidden]{display:none}
+.onb{position:relative;width:min(760px,100%);padding:30px 34px 24px;border-radius:26px;color:var(--fg);
+  background:rgba(var(--panel),var(--panel-a));border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);
+  box-shadow:0 30px 80px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.onb-hd{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px}
+.onb-ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:26px;color:#fff;background:linear-gradient(135deg,rgb(var(--accent)),rgba(var(--accent),.55));box-shadow:0 6px 20px rgba(var(--accent),.4)}
+.onb h2{text-transform:none;margin:2px 0 6px;font-size:24px;font-weight:650;letter-spacing:.01em}
+.onb-hd p{margin:0;font-size:13.5px;line-height:1.6;color:var(--fg2)}
+.onb ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.onb li{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06)}
+.theme-light .onb li{background:rgba(255,255,255,.5)}
+.onb li>i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--sans);font-style:normal;color:rgb(var(--accent));border:1.5px solid rgba(var(--accent),.6)}
+.onb li>div{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
+.onb li b{font-size:15px;font-weight:600}
+.onb li span{flex-basis:100%;font-size:12.5px;color:var(--fg2);line-height:1.5}
+.onb li .dl{order:2;margin-left:auto}
+.onb li:first-child>div{flex-wrap:nowrap;flex-direction:column;align-items:flex-start}
+.onb li:first-child .dl{margin:8px 0 2px}
+.onb .dl,.onb .ghost{font:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:7px 16px;cursor:pointer}
+.onb .dl{color:#fff;background:rgb(var(--accent));border:0;box-shadow:0 4px 16px rgba(var(--accent),.45)}
+.onb .ghost{color:rgb(var(--accent));background:transparent;border:1px solid rgba(var(--accent),.55);margin-top:8px}
+.onb .dl:hover,.onb .ghost:hover{filter:brightness(1.12)}
+.onb-ft{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.onb-ft>div{display:flex;flex-direction:column;align-items:flex-start;padding:12px 14px;border-radius:16px;border:1px dashed rgba(var(--line),.22)}
+.onb-ft b{font-size:13.5px}.onb-ft span{font-size:12px;color:var(--fg2);line-height:1.5}
+.onb-wait{margin-top:16px;font-size:12px;color:var(--fg3);display:flex;align-items:center;gap:8px}
+.onb-wait .dot{width:7px;height:7px;color:rgb(var(--warn));animation:blink 1.2s steps(2) infinite}

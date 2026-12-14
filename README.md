@@ -19,7 +19,7 @@
 - **轻量待办清单**：直接读写本地 `todo.md`，壁纸内一键勾选，支持 `@日期` 与 `#标签`
 - **系统状态、天气、最近文件与番茄钟**：CPU / 内存 / 磁盘 / 网速 / 电量、Open-Meteo 实时与 12 小时天气、最近下载与截图、内置专注番茄钟与办公小贴士
 
-> 采集服务未启动时，壁纸会自动切换至内置的**演示数据**，方便预览布局与配色。
+> 采集服务未连接时，壁纸显示**连接引导**（下载链接 + 教程）；在壁纸属性里打开「显示演示数据」可预览布局与配色。
 
 ---
 
@@ -35,7 +35,7 @@
 
 ### 快速开始（推荐：一键安装）
 
-1. 在 Wallpaper Engine 创意工坊订阅 **工位 DeskHUD** 壁纸。没装本机服务时显示演示数据，底栏有「复制下载链接」按钮。
+1. 在 Wallpaper Engine 创意工坊订阅 **工位 DeskHUD** 壁纸。没装本机服务时壁纸显示连接引导，点「复制下载链接」即可。
 2. 下载 **[DeskHUD-Service.zip](https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip)**，解压后双击 `setup.cmd`：
    - 本机没有 Node.js 22.13+ 时，从 nodejs.org 官方下载便携版（约 30 MB，连不上时改用 npmmirror 镜像），校验 SHA256 后放到 `%LOCALAPPDATA%\DeskHUD\node`，不改 PATH
    - 服务装到 `%LOCALAPPDATA%\DeskHUD`，登录时隐藏自启；无需管理员权限，不改注册表
@@ -206,7 +206,7 @@ A：请确认订阅链接返回的是标准 `.ics` 内容，并检查系统时�
 - **Interactive To-Do**: Reads and toggles standard Markdown checkboxes in `server/data/todo.md`, supporting `@YYYY-MM-DD` due dates and `#tags`.
 - **System, Weather, Recent Files & Focus Timer**: CPU, memory, disk, network speed, battery, Open-Meteo weather (12-hour forecast, no API key), recent downloads/screenshots, built-in Pomodoro timer, and desk tips.
 
-> When the local service is not running, the wallpaper automatically displays built-in **demo data** so you can preview layouts and themes right away.
+> Until the local service is connected, the wallpaper shows a **setup guide** (download link + tutorial). Turn on "Show demo data" in properties to preview layouts and themes.
 
 ---
 
