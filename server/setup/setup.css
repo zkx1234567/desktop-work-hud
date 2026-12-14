@@ -22,3 +22,7 @@ button.ghost{background:transparent;color:var(--ac);padding:4px 0}
 #st{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:13px}
 #st i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:#aab}#st .ok i{background:#2fb36b}#st .bad i{background:#e0574f}#st .off i{background:#c9b458}
 footer{font-size:12px;color:var(--mut);margin:10px 0 40px}
+.langsw{position:fixed;top:16px;right:20px;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(61,111,224,.35);backdrop-filter:blur(12px);box-shadow:0 6px 20px rgba(40,50,90,.15);z-index:5}
+.langsw span{padding:0 4px 0 8px;font-size:13px}
+.langsw button{background:transparent;color:var(--mut);padding:5px 13px;border-radius:999px;font-size:13px;font-weight:600}
+.langsw button.on{background:var(--ac);color:#fff}

@@ -68,7 +68,7 @@ function resolveDemo(o, now = new Date()) {
   if (o && typeof o === 'object') { const r = {}; for (const k in o) r[k] = resolveDemo(o[k], now); return r; }
   return o;
 }
-function demoSnapshot() { return DEMO_RAW ? resolveDemo(JSON.parse(JSON.stringify(DEMO_RAW))) : {}; }
+function demoSnapshot() { const raw = (P.lang === 'en' && window.DESK_DEMO_EN) || DEMO_RAW; return raw ? resolveDemo(JSON.parse(JSON.stringify(raw))) : {}; }
 
 /* ---------------- 取数 ---------------- */
 const base = () => (location.protocol.startsWith('http') && +location.port === +P.port) ? '' : `http://127.0.0.1:${P.port}`;
@@ -469,7 +469,7 @@ function renderFocus() {
 function renderMail() {
   const el = $('#p-mail'), m = S.data && S.data.mail;
   if (!m || !m.ok || m.configured === false) {
-    el.innerHTML = `<h2>${esc(t('mail.title'))}</h2><div class="hint">${esc(t('mail.notConfigured'))}<br>${esc(t('mail.configHint'))}<br><code>server/config.local.json</code></div>`; return;
+    el.innerHTML = `<h2>${esc(t('mail.title'))}</h2><div class="hint">${esc(t('mail.notConfigured'))}<br>${esc(t('mail.configHint'))}<br><code>http://127.0.0.1:${P.port}/setup</code></div>`; return;
   }
   const msgs = m.messages || [];
   const head = `<h2>${esc(t('mail.title'))}<span class="postmark" title="${esc(m.unread ? t('mail.unread', { n: m.unread }) : t('mail.allRead'))}">${m.unread ? +m.unread : '✓'}<small>UNREAD</small></span><span class="sp"></span><span class="lnk">${esc(m.account || '')}</span></h2>`;
@@ -723,12 +723,13 @@ window.wallpaperPropertyListener = {
   applyUserProperties(p) {
     const v = k => p[k] && p[k].value;
     let reconnect = false, look = false;
-    const map = { flute: 'flute', bgfps: 'bgfps', theme: 'theme', lang: 'lang', bgdim: 'bgdim', panelopacity: 'panelopacity', uiscale: 'uiscale', reserve: 'reserve', bottom: 'bottom', glass: 'glass', animbg: 'animbg',
+    const map = { flute: 'flute', bgfps: 'bgfps', theme: 'theme', bgdim: 'bgdim', panelopacity: 'panelopacity', uiscale: 'uiscale', reserve: 'reserve', bottom: 'bottom', glass: 'glass', animbg: 'animbg',
       workstart: 'workstart', workend: 'workend', lunchstart: 'lunchstart', lunchend: 'lunchend', workdays: 'workdays', focusmin: 'focusmin', breakmin: 'breakmin', reminders: 'reminders' };
     for (const k in map) if (p[k]) { P[map[k]] = p[k].value; look = true; }
     if (p.accent) { P.accent = rgbProp(v('accent')); look = true; }
     if (p.bgimage) { P.bgimage = v('bgimage') ? 'file:///' + decodeURIComponent(v('bgimage')) : ''; look = true; }
-    if (p.demo) { P.demo = !!v('demo'); reconnect = true; }
+    if (p.lang) { const before = P.lang; resolveLang(v('lang')); if (P.lang !== before) { setLang(P.lang); } }
+    if (p.demo) { const was = P.demo; P.demo = !!v('demo'); reconnect = true; if (P.demo !== was && !P.demo) S.data = {}; }
     if (p.editlayout) setEdit(!!v('editlayout'));
     if (p.port) { P.port = parseInt(v('port'), 10) || 8996; reconnect = true; }
     for (const k in P.show) if (p['show_' + k]) { P.show[k] = !!p['show_' + k].value; look = true; }
@@ -741,7 +742,27 @@ window.wallpaperPropertyListener = {
 /* ---------------- 启动 ---------------- */
 if (qs.has('demo')) P.demo = true;
 if (qs.has('edit')) setTimeout(() => setEdit(true), 300);
+/* 语言：WE 属性 auto/zh/en + 右上角切换按钮。按钮的选择记在本地；属性一旦改动就以属性为准 */
+const sysLang = () => (/^zh/i.test(navigator.language || '') ? 'zh' : 'en');
+function resolveLang(prop) {
+  if (prop != null && prop !== store.get('langProp', 'auto')) { store.set('langProp', prop); store.set('lang', null); }
+  const pick = store.get('lang', null), pp = store.get('langProp', 'auto');
+  P.lang = pick || (pp === 'zh' || pp === 'en' ? pp : sysLang());
+}
+function setLang(l, fromClick) {
+  if (fromClick) store.set('lang', l);
+  P.lang = l;
+  document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('#langsw button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  if (P.demo && !S.live) S.data = demoSnapshot();
+  applyLook(); renderAll(); setConn(); nextTip();
+  if (ED.on) setEdit(true);
+}
+document.querySelectorAll('#langsw button').forEach(b => b.onclick = e => { e.stopPropagation(); setLang(b.dataset.l, true); });
+resolveLang(null);
 if (qs.has('lang')) P.lang = qs.get('lang');
+document.documentElement.lang = P.lang === 'zh' ? 'zh-CN' : 'en';
+document.querySelectorAll('#langsw button').forEach(b => b.classList.toggle('on', b.dataset.l === P.lang));
 if (qs.has('theme')) P.theme = qs.get('theme');
 if (qs.has('reserve')) P.reserve = +qs.get('reserve');
 if (qs.has('bottom')) P.bottom = +qs.get('bottom');

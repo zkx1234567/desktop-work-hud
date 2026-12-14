@@ -10,7 +10,7 @@ const P = (text, type, value, extra = {}) => Object.assign({ order: o++, text, t
 const combo = (text, value, opts) => P(text, 'combo', value, { options: opts.map(([label, v]) => ({ label, value: v })) });
 const props = {
   schemecolor: P('ui_browse_properties_scheme_color', 'color', '0.478 0.635 1'),
-  lang: combo('语言 Language', 'zh', [['中文', 'zh'], ['English', 'en']]),
+  lang: combo('语言 Language', 'auto', [['跟随系统 Auto', 'auto'], ['中文', 'zh'], ['English', 'en']]),
   theme: combo('主题 Theme', 'auto', [['自动（白天浅色）Auto', 'auto'], ['深色 Dark', 'dark'], ['浅色 Light', 'light']]),
   accent: P('强调色 Accent', 'color', '0.478 0.635 1'),
   bgimage: P('背景图 Background image', 'file', '', { fileType: 'image' }),
