@@ -125,11 +125,15 @@
 
 #### 4. 上下班时间与外观设置
 
-**上下班时间、午休时间无需写进 `config.local.json`**——直接在 **Wallpaper Engine 右侧壁纸属性面板** 即可实时调节，包括：
+**这些都不用写进 `config.local.json`**——点壁纸**左上角「⚙ 设置」**就能直接改，即时生效、自动保存：
 
-- 主题（跟随系统 / 浅色 / 深色）、强调色、背景图、面板透明度与整体缩放
-- 布局位置（右侧 / 双侧 / 底部）与各功能模块独立开关
-- 上下班时间、午休时间段、演示模式开关、采集服务端口
+- **布局**：拖动调整每个面板的大小、界面缩放、左侧给桌面图标留白、底部给任务栏留白、重置面板大小
+- **外观**：主题（自动 / 浅色 / 深色）、语言、强调色、面板不透明度、背景压暗、毛玻璃开关
+- **面板**：逐个显示或隐藏日程、待办、文档、Agent、邮件、天气、番茄钟、系统、下载
+- **工作时间**：上下班、午休、工作日、番茄钟与休息时长、健康提醒
+- **数据**：服务连接状态、打开本机服务设置页（邮箱 / 日历 / 天气）、演示数据开关
+
+同样的选项在 Wallpaper Engine 右侧壁纸属性面板里也有（另有背景图、端口）；两边改同一项时，以最后在 Wallpaper Engine 里改的为准。
 
 ---
 
@@ -304,7 +308,15 @@ Powered by **Open-Meteo** (free, no API key required). Just set your city label 
 
 #### 4. Work Hours & Visual Preferences
 
-Configure **work hours and lunch break directly in Wallpaper Engine's wallpaper properties**—no JSON edits needed. Theme (Auto/Light/Dark), accent color, background image, panel opacity, scale, layout (Right/Dual/Bottom), module toggles, demo mode, and port are all customizable there.
+No JSON edits needed: click **⚙ Settings at the top left** of the wallpaper. Changes apply instantly and are saved:
+
+- **Layout**: drag to resize every panel, UI scale, left margin for desktop icons, bottom margin for the taskbar, reset panel sizes
+- **Look**: theme (Auto/Light/Dark), language, accent colour, panel opacity, background dim, frosted-glass blur
+- **Panels**: show or hide calendar, to-dos, documents, agents, mail, weather, focus timer, system, downloads
+- **Work hours**: start/end, lunch break, workdays, focus and break length, break reminders
+- **Data**: service status, open the local service settings page (mail / calendar / weather), demo data
+
+The same options are also in Wallpaper Engine's wallpaper properties (plus background image and port); if both change the same item, the latest change made in Wallpaper Engine wins.
 
 ---
 

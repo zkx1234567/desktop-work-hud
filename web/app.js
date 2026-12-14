@@ -81,6 +81,7 @@ function setConn() {
   const c = $('#conn');
   c.className = S.live ? 'live' : 'off';
   c.innerHTML = `<i class="dot"></i>${esc(S.live ? t('status.live') : (P.demo ? t('status.demo') : t('status.offline')))}`;
+  if (SET.open && SET.tab === 'data') renderSettings();
   const need = !S.live && !P.demo && S.tried;
   document.body.classList.toggle('onboarding', need);
   const ob = $('#onboard');
@@ -740,13 +741,138 @@ window.wallpaperPropertyListener = {
     if (p.editlayout) setEdit(!!v('editlayout'));
     if (p.port) { P.port = parseInt(v('port'), 10) || 8996; reconnect = true; }
     for (const k in P.show) if (p['show_' + k]) { P.show[k] = !!p['show_' + k].value; look = true; }
+    notePropsFromWE(p);
     if (p.focusmin && !F.running && F.mode === 'work') F.left = P.focusmin * 60;
+    if (SET.open) renderSettings();
     if (look) { applyLook(); renderAll(); }
     if (reconnect) connect();
   },
 };
 
+/* ---------------- 设置面板（左上角 ⚙） ----------------
+   本地偏好 prefs 覆盖 WE 属性；在 WE 属性里改了同一项，就丢掉这一项的本地覆盖（与语言切换同一规则）。
+   WE 不把键盘输入转给壁纸，所以时间/数字都用 −/+ 步进按钮，不用输入框。 */
+const MODS = ['calendar', 'todo', 'office', 'agents', 'mail', 'weather', 'focus', 'system', 'files'];
+const PREF_KEYS = new Set(['theme', 'accent', 'bgdim', 'panelopacity', 'glass', 'uiscale', 'reserve', 'bottom', 'workstart', 'workend', 'lunchstart', 'lunchend', 'workdays', 'focusmin', 'breakmin', 'reminders', 'demo', ...MODS.map(m => 'show.' + m)]);
+const prefs = store.get('prefs', {});
+const propSeen = store.get('propSeen', {});
+const getP = k => (k.startsWith('show.') ? P.show[k.slice(5)] !== false : P[k]);
+function putP(k, v) { if (k.startsWith('show.')) P.show[k.slice(5)] = !!v; else P[k] = v; }
+const BASE = {};                                      // 没有本地覆盖时的取值（默认值或 WE 属性）
+for (const k of PREF_KEYS) BASE[k] = getP(k);
+function applyPrefs() { for (const k in prefs) if (PREF_KEYS.has(k)) putP(k, prefs[k]); }
+/* WE 属性到达后调用：记录基准值；某项属性值和上次见到的不同 → 用户在 WE 里改了它 → 去掉本地覆盖 */
+function notePropsFromWE(p) {
+  let dropped = false;
+  for (const wk in p) {
+    const k = wk.startsWith('show_') ? 'show.' + wk.slice(5) : wk;
+    if (!PREF_KEYS.has(k)) continue;
+    const val = getP(k), sig = JSON.stringify(val);
+    BASE[k] = val;
+    if (propSeen[k] !== undefined && propSeen[k] !== sig && k in prefs) { delete prefs[k]; dropped = true; }
+    propSeen[k] = sig;
+  }
+  store.set('propSeen', propSeen);
+  if (dropped) store.set('prefs', prefs);
+  applyPrefs();
+}
+function setPref(k, v) {
+  if (JSON.stringify(v) === JSON.stringify(BASE[k])) delete prefs[k]; else prefs[k] = v;
+  store.set('prefs', prefs);
+  putP(k, v);
+  if (k === 'demo') { S.live = false; S.data = v ? demoSnapshot() : {}; renderAll(); setConn(); connect(); }
+  if ((k === 'focusmin' || k === 'breakmin') && !F.running) { F.left = (F.mode === 'work' ? P.focusmin : P.breakmin) * 60; store.set('focus', F); }
+  applyLook(); renderAll();
+}
+const ACCENTS = ['122,162,255', '94,196,170', '255,150,90', '236,112,146', '168,132,255', '232,186,72'];
+const SET = { open: false, tab: store.get('setTab', 'layout') };
+const stepTime = (s, d) => { const m = ((toMin(s) ?? 540) + d + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
+function settingsHTML() {
+  const seg = (k, opts) => `<div class="seg">${opts.map(([v, l]) => `<button data-k="${k}" data-v='${JSON.stringify(v)}' class="${JSON.stringify(getP(k)) === JSON.stringify(v) || String(getP(k)) === String(v) ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>`;
+  const tog = k => `<button class="tog ${getP(k) ? 'on' : ''}" data-tog="${k}" role="switch" aria-checked="${!!getP(k)}"><i></i></button>`;
+  const rng = (k, min, max, step, fmt) => `<div class="rng"><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${getP(k)}"><output data-o="${k}">${fmt(+getP(k))}</output></div>`;
+  const stp = (k, d, fmt = v => v) => `<div class="stp"><button data-stp="${k}" data-d="${-d}">−</button><output>${esc(fmt(getP(k)))}</output><button data-stp="${k}" data-d="${d}">+</button></div>`;
+  const row = (label, ctl, hint) => `<div class="srow"><div class="sl">${esc(label)}${hint ? `<small>${esc(hint)}</small>` : ''}</div>${ctl}</div>`;
+  const px = v => Math.round(v) + ' px', pct = v => Math.round(v * 100) + '%';
+  const tabs = ['layout', 'look', 'panels', 'work', 'data'];
+  let body = '';
+  if (SET.tab === 'layout') body =
+    `<button class="sbig" data-sact="edit"><b>⇲ ${esc(t('set.resize'))}</b><small>${esc(t('set.resizeDesc'))}</small></button>` +
+    row(t('set.uiscale'), rng('uiscale', 0.7, 1.3, 0.05, pct)) +
+    row(t('set.reserve'), rng('reserve', 28, 600, 2, px), t('set.reserveDesc')) +
+    row(t('set.bottom'), rng('bottom', 0, 200, 2, px), t('set.bottomDesc')) +
+    `<div class="sfoot"><button class="sghost" data-sact="resetLayout">${esc(t('set.resetLayout'))}</button></div>`;
+  if (SET.tab === 'look') body =
+    row(t('set.theme'), seg('theme', [['auto', t('set.themeAuto')], ['light', t('set.themeLight')], ['dark', t('set.themeDark')]])) +
+    row(t('set.lang'), `<div class="seg">${[['zh', '中文'], ['en', 'English']].map(([v, l]) => `<button data-lang="${v}" class="${P.lang === v ? 'on' : ''}">${l}</button>`).join('')}</div>`) +
+    row(t('set.accent'), `<div class="sw">${ACCENTS.map(c => `<button data-k="accent" data-v='"${c}"' class="${P.accent === c ? 'on' : ''}" style="--c:${c}"></button>`).join('')}</div>`) +
+    row(t('set.panelopacity'), rng('panelopacity', 0.2, 1, 0.02, pct)) +
+    row(t('set.bgdim'), rng('bgdim', 0, 0.9, 0.05, pct)) +
+    row(t('set.glass'), tog('glass'), t('set.glassDesc'));
+  if (SET.tab === 'panels') body = `<p class="snote">${esc(t('set.panelsDesc'))}</p><div class="sgrid">` +
+    MODS.map(m => `<div class="srow">${`<div class="sl">${esc(t('set.mod.' + m))}</div>`}${tog('show.' + m)}</div>`).join('') + '</div>';
+  if (SET.tab === 'work') body =
+    row(t('set.workstart'), stp('workstart', 15)) + row(t('set.workend'), stp('workend', 15)) +
+    row(t('set.lunchstart'), stp('lunchstart', 15)) + row(t('set.lunchend'), stp('lunchend', 15)) +
+    row(t('set.workdays'), seg('workdays', [[5, t('set.wd5')], [6, t('set.wd6')]])) +
+    row(t('set.focusmin'), stp('focusmin', 5, v => t('set.min', { n: v }))) + row(t('set.breakmin'), stp('breakmin', 1, v => t('set.min', { n: v }))) +
+    row(t('set.reminders'), tog('reminders'), t('set.remindersDesc'));
+  if (SET.tab === 'data') {
+    const url = `http://127.0.0.1:${P.port}/setup`;
+    body = `<div class="sstat"><span class="dot ${S.live ? 'ok' : P.demo ? 'demo' : 'off'}"></span>${esc(S.live ? t('set.svcOn', { port: P.port }) : P.demo ? t('status.demo') : t('set.svcOff', { port: P.port }))}</div>` +
+      `<a class="sbig" href="${url}" target="_blank" rel="noopener"><b>✉ ${esc(t('set.svcPage'))}</b><small>${esc(t('set.svcPageDesc'))} <code>${url}</code></small></a>` +
+      row(t('set.demo'), tog('demo'), t('set.demoDesc')) +
+      `<p class="snote">${esc(t('set.portNote'))}</p>`;
+  }
+  return `<div class="shd"><b>⚙ ${esc(t('set.title'))}</b><button class="sx" data-sact="close" aria-label="close">✕</button></div>
+    <div class="stabs">${tabs.map(x => `<button data-tab="${x}" class="${SET.tab === x ? 'on' : ''}">${esc(t('set.tab.' + x))}</button>`).join('')}</div>
+    <div class="sbody">${body}</div>
+    <div class="sbot"><span>${esc(t('set.savedNote'))}</span><button class="sghost" data-sact="resetAll">${esc(t('set.resetAll'))}</button></div>`;
+}
+function renderSettings() {
+  $('#setbtn').classList.toggle('on', SET.open);
+  $('#setbtn').title = t('set.title');
+  $('#setbtn .lbl').textContent = t('set.title');
+  const sp = $('#setpanel'); sp.hidden = !SET.open;
+  if (SET.open) sp.innerHTML = settingsHTML();
+}
+function openSettings(on) { SET.open = on; renderSettings(); }
+$('#setbtn').onclick = e => { e.stopPropagation(); openSettings(!SET.open); };
+$('#setpanel').addEventListener('click', e => {
+  e.stopPropagation();
+  const b = e.target.closest('button,a'); if (!b) return;
+  if (b.dataset.tab) { SET.tab = b.dataset.tab; store.set('setTab', SET.tab); }
+  else if (b.dataset.lang) setLang(b.dataset.lang, true);
+  else if (b.dataset.tog) setPref(b.dataset.tog, !getP(b.dataset.tog));
+  else if (b.dataset.k && b.dataset.v) setPref(b.dataset.k, JSON.parse(b.dataset.v));
+  else if (b.dataset.stp) {
+    const k = b.dataset.stp, d = +b.dataset.d;
+    if (k === 'focusmin') setPref(k, clamp(+P.focusmin + d, 5, 90));
+    else if (k === 'breakmin') setPref(k, clamp(+P.breakmin + d, 1, 30));
+    else setPref(k, stepTime(getP(k), d));
+  } else if (b.dataset.sact === 'close') { openSettings(false); return; }
+  else if (b.dataset.sact === 'edit') { openSettings(false); setEdit(true); return; }
+  else if (b.dataset.sact === 'resetLayout') { for (const k of Object.keys(L)) delete L[k]; L.h = {}; saveLayout(); applyLayout(); toast(t('set.layoutReset')); }
+  else if (b.dataset.sact === 'resetAll') {
+    const wasDemo = P.demo;
+    for (const k of Object.keys(prefs)) { putP(k, BASE[k]); delete prefs[k]; }
+    store.set('prefs', prefs);
+    if (P.demo !== wasDemo) setPref('demo', P.demo);
+    applyLook(); renderAll(); toast(t('set.resetDone'));
+  } else return;                                     // 普通链接：交给浏览器
+  renderSettings();
+});
+$('#setpanel').addEventListener('input', e => {
+  const r = e.target; if (!r.dataset || !r.dataset.k) return;
+  setPref(r.dataset.k, +r.value);
+  const o = $(`output[data-o="${r.dataset.k}"]`, $('#setpanel'));
+  if (o) o.textContent = r.dataset.k === 'reserve' || r.dataset.k === 'bottom' ? Math.round(r.value) + ' px' : Math.round(r.value * 100) + '%';
+});
+$('#setpanel').addEventListener('pointerdown', e => e.stopPropagation());
+document.addEventListener('pointerdown', e => { if (SET.open && !e.target.closest('#setpanel,#setbtn')) openSettings(false); });
+
 /* ---------------- 启动 ---------------- */
+applyPrefs();
 if (qs.has('demo')) P.demo = true;
 if (qs.has('edit')) setTimeout(() => setEdit(true), 300);
 /* 语言：WE 属性 auto/zh/en + 右上角切换按钮。按钮的选择记在本地；属性一旦改动就以属性为准 */
@@ -764,6 +890,7 @@ function setLang(l, fromClick) {
   if (P.demo && !S.live) S.data = demoSnapshot();
   applyLook(); renderAll(); setConn(); nextTip();
   if (ED.on) setEdit(true);
+  renderSettings();
 }
 document.querySelectorAll('#langsw button').forEach(b => b.onclick = e => { e.stopPropagation(); setLang(b.dataset.l, true); });
 resolveLang(null);
@@ -779,6 +906,8 @@ applyLayout();
 applyLook();
 S.data = P.demo ? demoSnapshot() : {};
 renderAll(); setConn();
+if (qs.has('settings')) { SET.tab = qs.get('settings') || SET.tab; SET.open = true; }
+renderSettings();
 connect();
 setInterval(() => { renderClock(); if (F.running) renderFocus(); }, 1000);
 setInterval(() => { renderCal(); renderAgents(); renderOffice(); reminders(); }, 30000);
