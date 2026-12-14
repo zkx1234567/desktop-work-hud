@@ -62,10 +62,10 @@ Note: Requires the local collector service for live data; displays built-in demo
 
 壁纸默认显示演示数据。要显示你自己的 Office 文档、邮件、日历和 Agent 进度，需要装一个只在本机运行的小服务：
 
-1. 下载 **DeskHUD-Service.zip**（链接：〔发布后填写〕），解压
+1. 下载 **DeskHUD-Service.zip**：https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip （也可以点壁纸底栏的「复制下载链接」），解压
 2. 双击 `setup.cmd`：没有 Node.js 时会从 nodejs.org 官方下载便携版并校验 SHA256；装到 `%LOCALAPPDATA%\DeskHUD`，登录自动启动，无需管理员权限
 3. 在自动打开的 `http://127.0.0.1:8996/setup` 里按需填写天气城市、邮箱 IMAP 授权码、日历 ICS
 
 服务只监听 127.0.0.1，不上传任何数据；卸载运行 `%LOCALAPPDATA%\DeskHUD\uninstall.cmd`。
 
-The wallpaper shows demo data by default. To see your own documents, mail, calendar and agents, download **DeskHUD-Service.zip** (link: TBD), unzip, double-click `setup.cmd`, then fill in the settings page that opens. Local-only (127.0.0.1), no admin rights, uninstall with `%LOCALAPPDATA%\DeskHUD\uninstall.cmd`.
+The wallpaper shows demo data by default. To see your own documents, mail, calendar and agents, download **DeskHUD-Service.zip** from https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip (or use the "Copy download link" button in the wallpaper footer), unzip, double-click `setup.cmd`, then fill in the settings page that opens. Local-only (127.0.0.1), no admin rights, uninstall with `%LOCALAPPDATA%\DeskHUD\uninstall.cmd`.
