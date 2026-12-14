@@ -74,13 +74,14 @@ function saveCfg(b){
   let cur={};try{cur=JSON.parse(fs.readFileSync(localFile,'utf8').replace(/^\uFEFF/,''))}catch{}
   const m=b.mail??{},out={...cur}
   if(str(m.host)){
-    const pass=m.clearPass?'':(typeof m.pass==='string'&&m.pass?m.pass.slice(0,300):(cur.mail?.pass??''))
+    let pass=m.clearPass?'':(typeof m.pass==='string'&&m.pass.trim()?m.pass.trim().slice(0,300):(cur.mail?.pass??''))
+    if(/^([a-z]{4} ){3}[a-z]{4}$/i.test(pass))pass=pass.replace(/ /g,'') // Gmail 应用专用密码显示为 4 组，去掉空格
     out.mail={type:'imap',host:str(m.host),port:Math.min(65535,Math.max(1,parseInt(m.port)||993)),user:str(m.user),pass,
       mailbox:str(m.mailbox)||'INBOX',limit:Math.min(30,Math.max(3,parseInt(m.limit)||12))}
   }else out.mail={}
   out.calendar=(Array.isArray(b.calendar)?b.calendar:[]).slice(0,10).map(c=>({name:str(c?.name,60)||'日历',ics:str(c?.ics,2000)}))
     .filter(c=>/^(https?|webcal):\/\//i.test(c.ics)).map(c=>({...c,ics:c.ics.replace(/^webcal:/i,'https:')}))
-  const w=b.weather??{},lat=Number(w.latitude),lon=Number(w.longitude)
+  const w=b.weather??{},num=v=>v===null||v===''||v===undefined?NaN:Number(v),lat=num(w.latitude),lon=num(w.longitude)
   out.weather=Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180?{city:str(w.city,60),latitude:lat,longitude:lon}:{}
   if(Array.isArray(b.watchDirs))out.watchDirs=b.watchDirs.map(d=>str(d,400)).filter(Boolean).slice(0,12)
   fs.writeFileSync(localFile+'.tmp',JSON.stringify(out,null,2))

@@ -200,7 +200,7 @@
     "status.install": "正在显示演示数据 · 装上本机服务即可显示你自己的文档、邮件和 Agent 进度",
     "status.copyLink": "复制下载链接",
     "status.copied": "下载链接已复制：粘贴到浏览器地址栏回车即可下载，解压后双击 setup.cmd",
-    "status.copyFail": "Wallpaper Engine 不允许壁纸写入剪贴板。请在浏览器地址栏输入 {url}，在 Releases 里下载 DeskHUD-Service.zip",
+    "status.copyFail": "Wallpaper Engine 不允许壁纸写入剪贴板。请右键本壁纸 →「在创意工坊中打开」，从简介第一行复制下载链接；或在浏览器输入 {url}",
     "layout.edit": "调整布局",
     "layout.hint": "拖动蓝色分隔线调整每个框的高度和列宽，自动保存",
     "layout.reset": "恢复默认",
@@ -208,7 +208,7 @@
     "onb.title": "连接到 DeskHUD 本机服务",
     "onb.lead": "壁纸需要一个在你电脑上运行的小程序，来读取 Office 最近文档、邮件、日程和 Claude Code / Codex / agy 的项目进度。数据只留在本机，不会上传。",
     "onb.s1": "下载安装包",
-    "onb.s1d": "点按钮复制下载链接，粘贴到浏览器地址栏回车即可下载 DeskHUD-Service.zip；也可以手动输入下面的地址，在 Releases 里下载",
+    "onb.s1d": "最方便：在 Wallpaper Engine 里右键本壁纸 →「在创意工坊中打开」，简介第一行就是下载链接，选中复制后粘贴到浏览器即可下载 DeskHUD-Service.zip。",
     "onb.s2": "解压后双击 setup.cmd",
     "onb.s2d": "自动准备运行环境并设为开机自启，不需要管理员权限",
     "onb.s3": "在自动打开的设置页填写信息",
@@ -222,7 +222,7 @@
     "onb.demo": "只想先看看效果？",
     "onb.demoDesc": "在 Wallpaper Engine 壁纸设置里打开「显示演示数据」",
     "onb.waiting": "正在等待本机服务（127.0.0.1:{port}）…",
-    "onb.manual": "复制不了？在浏览器输入"
+    "onb.manual": "或在浏览器输入"
   },
   "en": {
     "app.title": "DeskHUD",
@@ -425,7 +425,7 @@
     "status.install": "Showing demo data · install the local service to show your own documents, mail and agents",
     "status.copyLink": "Copy download link",
     "status.copied": "Link copied — paste it into your browser to download, unzip, then double-click setup.cmd",
-    "status.copyFail": "Wallpaper Engine does not let wallpapers write to the clipboard. Type {url} into your browser and download DeskHUD-Service.zip from Releases",
+    "status.copyFail": "Wallpaper Engine does not let wallpapers write to the clipboard. Right-click this wallpaper → “Open in Workshop” and copy the link from the first line of the description, or type {url} into your browser",
     "layout.edit": "Edit layout",
     "layout.hint": "Drag the blue dividers to resize panels and columns — saved automatically",
     "layout.reset": "Reset",
@@ -433,7 +433,7 @@
     "onb.title": "Connect the DeskHUD local service",
     "onb.lead": "The wallpaper needs a small program running on your PC to read your recent Office documents, mail, calendar and Claude Code / Codex / agy progress. Your data never leaves this computer.",
     "onb.s1": "Download the installer",
-    "onb.s1d": "Copy the link and paste it into your browser to download DeskHUD-Service.zip — or type the address below and grab it from Releases",
+    "onb.s1d": "Easiest: right-click this wallpaper in Wallpaper Engine → “Open in Workshop”. The first line of the description is the download link — copy it into your browser to get DeskHUD-Service.zip.",
     "onb.s2": "Unzip and double-click setup.cmd",
     "onb.s2d": "Prepares everything and starts at login — no admin rights needed",
     "onb.s3": "Fill in the settings page that opens",
@@ -447,6 +447,6 @@
     "onb.demo": "Just want a preview?",
     "onb.demoDesc": "Turn on “Show demo data” in the Wallpaper Engine properties",
     "onb.waiting": "Waiting for the local service (127.0.0.1:{port})…",
-    "onb.manual": "Copy not working? Type"
+    "onb.manual": "Or type"
   }
 }

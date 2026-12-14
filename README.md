@@ -37,7 +37,8 @@
 
 ### 快速开始（推荐：一键安装）
 
-1. 在 Wallpaper Engine 创意工坊订阅 **工位 DeskHUD** 壁纸。没装本机服务时壁纸显示连接引导，点「复制下载链接」即可。
+1. 在 Wallpaper Engine 创意工坊订阅 **工位 DeskHUD** 壁纸。没装本机服务时壁纸显示连接引导。
+   - **获取下载链接**：在 Wallpaper Engine 里右键本壁纸 →「在创意工坊中打开」，简介第一行就是下载链接，选中复制即可（Wallpaper Engine 不允许壁纸自己写剪贴板，所以壁纸里的复制按钮可能无效）。也可以直接在浏览器输入 `github.com/zkx1234567/deskhud`，点本页顶部的下载链接。
 2. 下载 **[DeskHUD-Service.zip](https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip)**，解压后双击 `setup.cmd`：
    - 本机没有 Node.js 22.13+ 时，从 nodejs.org 官方下载便携版（约 30 MB，连不上时改用 npmmirror 镜像），校验 SHA256 后放到 `%LOCALAPPDATA%\DeskHUD\node`，不改 PATH
    - 服务装到 `%LOCALAPPDATA%\DeskHUD`，登录时隐藏自启；无需管理员权限，不改注册表
@@ -95,7 +96,7 @@
 |---|---|---|---|
 | **QQ 邮箱** | `imap.qq.com` | `993` | 网页版 QQ 邮箱 → 设置 → 账号 → POP3/IMAP/SMTP 服务 → 开启 **IMAP/SMTP** → 按提示发短信生成 16 位授权码 |
 | **163 / 126 邮箱** | `imap.163.com` / `imap.126.com` | `993` | 网页版设置 → POP3/SMTP/IMAP → 开启 **IMAP/SMTP 服务** → 新增授权密码并复制 |
-| **Gmail** | `imap.gmail.com` | `993` | Google 账号安全设置中先开启**两步验证** → 搜索 **应用专用密码 (App Passwords)** → 生成 16 位密码；同时在 Gmail 设置中确认开启 IMAP |
+| **Gmail** | `imap.gmail.com` | `993` | Google 账号安全设置中先开启**两步验证** → 搜索 **应用专用密码 (App Passwords)** → 生成 16 位密码（https://myaccount.google.com/apppasswords）；Gmail 的 IMAP 现已始终开启。国内网络需代理软件开启 TUN 模式，本服务不走系统代理 |
 | **Outlook.com** | `outlook.office365.com` | `993` | 微软账户安全设置 → 开启双重验证 → 创建**应用密码**（注：部分个人版 Outlook 账户已要求 OAuth2，若基础认证被拒绝建议改用支持 IMAP 授权码的邮箱或本地转发） |
 
 #### 2. 日历 ICS 订阅地址
@@ -224,7 +225,8 @@ A：请确认订阅链接返回的是标准 `.ics` 内容，并检查系统时�
 
 ### Quick Start (one-click install)
 
-1. Subscribe to **DeskHUD** on the Wallpaper Engine Workshop. Without the local service it shows demo data, with a "Copy download link" button in the footer.
+1. Subscribe to **DeskHUD** on the Wallpaper Engine Workshop. Until the local service is connected it shows a setup guide.
+   - **Getting the link**: right-click the wallpaper in Wallpaper Engine → “Open in Workshop”; the first line of the description is the download link — select and copy it (Wallpaper Engine does not let wallpapers write to the clipboard, so the copy button inside the wallpaper may not work). Or type `github.com/zkx1234567/deskhud` into your browser and use the download link at the top.
 2. Download **[DeskHUD-Service.zip](https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip)**, unzip, and double-click `setup.cmd`:
    - If Node.js 22.13+ is missing, a portable build is downloaded from nodejs.org (npmmirror as fallback), SHA256-verified, and kept in `%LOCALAPPDATA%\DeskHUD\node` (PATH untouched)
    - The service installs into `%LOCALAPPDATA%\DeskHUD` and starts hidden at login — no admin rights, no registry changes
@@ -280,7 +282,7 @@ Use TLS port `993` and always provide an **App Password / Authorization Code** i
 |---|---|---|---|
 | **QQ Mail** | `imap.qq.com` | `993` | Webmail Settings → Account → Enable **IMAP/SMTP** → generate a 16-char authorization code |
 | **163 / 126 Mail** | `imap.163.com` / `imap.126.com` | `993` | Webmail Settings → POP3/SMTP/IMAP → Enable **IMAP/SMTP** → create an authorization password |
-| **Gmail** | `imap.gmail.com` | `993` | Enable **2-Step Verification** in your Google Account → create an **App Password**; ensure IMAP is enabled in Gmail settings |
+| **Gmail** | `imap.gmail.com` | `993` | Enable **2-Step Verification** in your Google Account → create an **App Password**(https://myaccount.google.com/apppasswords); IMAP is always on now. Behind a proxy, use TUN/system-wide mode — the service ignores system proxy settings |
 | **Outlook.com** | `outlook.office365.com` | `993` | Microsoft Account Security → enable 2FA → generate an **App Password** *(Note: some personal Outlook accounts enforce OAuth2 and may reject basic IMAP auth)* |
 
 #### 2. ICS Calendar Feeds
