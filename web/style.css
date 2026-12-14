@@ -761,4 +761,4 @@ body.editing .setbtn{opacity:.35;pointer-events:none}
 .run .abadge .bn,.run .abadge .bc{display:inline-grid}
 .proj.s-working .lead::after{inset:-4px;border:2px solid rgba(var(--c),.18);border-top-color:rgb(var(--c));border-radius:12px}
 .run .abadge .bn{color:inherit}
-.aico.round{border-radius:50%;object-fit:cover;background:#fff}
+img.aico{object-fit:cover;background:#fff}
