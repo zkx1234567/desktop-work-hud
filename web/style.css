@@ -762,3 +762,8 @@ body.editing .setbtn{opacity:.35;pointer-events:none}
 .proj.s-working .lead::after{inset:-4px;border:2px solid rgba(var(--c),.18);border-top-color:rgb(var(--c));border-radius:12px}
 .run .abadge .bn{color:inherit}
 img.aico{object-fit:cover;background:#fff}
+/* 叠放小图标：不要描边，只留一点投影区分前后；状态小圈只在工作中显示 */
+.stack .mini{box-shadow:none}
+.stack .mini .aico{box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.stack .mini .st-dot{box-shadow:none}
+.stack .mini .st-dot{z-index:5;right:-1px;bottom:-1px}

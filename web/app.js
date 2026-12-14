@@ -398,7 +398,7 @@ function renderAgents() {
 }
 function projCard(g) {
   const s = g.top, agents = [...new Set(g.list.map(x => x.agent))];
-  const stack = agents.map(k => { const best = g.list.find(x => x.agent === k); return '<span class="mini a-' + esc(k) + '" title="' + esc(t('agent.' + k)) + ' · ' + esc(t('state.' + best.state)) + '">' + agentIcon(k) + '<i class="st-dot st-' + esc(best.state) + '"></i></span>'; }).join('');
+  const stack = agents.map(k => { const best = g.list.find(x => x.agent === k); return '<span class="mini a-' + esc(k) + '" title="' + esc(t('agent.' + k)) + ' · ' + esc(t('state.' + best.state)) + '">' + agentIcon(k) + (best.state === 'working' ? '<i class="st-dot st-working"></i>' : '') + '</span>'; }).join('');
   const plan = (s.plan || []);
   let planHtml = '';
   if (plan.length) {
