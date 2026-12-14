@@ -773,6 +773,7 @@ document.querySelectorAll('#langsw button').forEach(b => b.classList.toggle('on'
 if (qs.has('theme')) P.theme = qs.get('theme');
 if (qs.has('reserve')) P.reserve = +qs.get('reserve');
 if (qs.has('bottom')) P.bottom = +qs.get('bottom');
+if (qs.has('port')) P.port = +qs.get('port') || 8996;
 $('#editbtn').onclick = () => setEdit(!ED.on);
 applyLayout();
 applyLook();

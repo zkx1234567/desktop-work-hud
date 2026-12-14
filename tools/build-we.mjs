@@ -43,8 +43,11 @@ const props = {
   demo: P('显示演示数据（仅预览效果）Show demo data', 'bool', false),
   port: P('本机服务端口 Service port', 'textinput', '8996'),
 };
-const pj = { file: 'index.html', type: 'web', title: '工位 DeskHUD · 办公桌面', preview: 'preview.jpg',
-  description: '办公 HUD 壁纸：最近 Office 文档可视化、邮件、Agent 进度、日程、待办、系统状态。需运行本机采集服务（server/start.cmd），未运行时显示演示数据。',
-  tags: ['Productivity'], general: { supportsaudioprocessing: false, properties: props } };
+// 工坊文案：标题/标签在这里，简介正文在 copy/workshop-description.bbcode；预览 GIF 由 tools/make_gif.py 生成到 we/preview.gif
+// 注意：装进 WE 后 project.json 归用户（他会在编辑器里改文案），以后同步只合并缺失的 properties，不要覆盖这几项
+const pj = { file: 'index.html', type: 'web', title: '工位 DeskHUD · 办公桌面仪表盘 | Office & AI Agent Desktop HUD',
+  preview: fs.existsSync(path.join(dst, 'preview.gif')) ? 'preview.gif' : 'preview.jpg',
+  description: fs.readFileSync(path.join(root, 'copy', 'workshop-description.bbcode'), 'utf8').trim(),
+  tags: ['Technology'], general: { supportsaudioprocessing: false, properties: props } };
 fs.writeFileSync(path.join(dst, 'project.json'), JSON.stringify(pj, null, 2));
 console.log('we/ built:', fs.readdirSync(dst).join(', '));

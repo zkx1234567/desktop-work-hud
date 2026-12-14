@@ -2,6 +2,8 @@
 
 **⬇ [下载本机服务 Download DeskHUD-Service.zip](https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip)** — 解压后双击 `setup.cmd` / unzip and double-click `setup.cmd`
 
+![DeskHUD 功能预览](./docs/preview.gif)
+
 [中文说明](#中文说明) | [English](#english)
 
 ---

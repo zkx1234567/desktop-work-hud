@@ -1,5 +1,7 @@
 # Wallpaper Engine 创意工坊发布文案
 
+> 最终版简介正文见 [workshop-description.bbcode](workshop-description.bbcode)（已写进 WE 的 project.json），本文件为早期底稿。
+
 ---
 
 ## 标题 / Title
