@@ -1,0 +1,945 @@
+{
+  "ok": true,
+  "ts": "@-0m",
+  "version": 1,
+  "office": {
+    "ok": true,
+    "updated": "@-1m",
+    "recent": [
+      {
+        "id": "a1f4c820",
+        "name": "2026年度产品复盘与总结.docx",
+        "dir": "D:\\星桥科技\\文档\\年度总结",
+        "ext": "docx",
+        "kind": "word",
+        "modified": "@-14m",
+        "accessed": "@-6m",
+        "size": 482310,
+        "exists": true,
+        "preview": {
+          "title": "2026 年度产品复盘与总结",
+          "headings": [
+            { "level": 1, "text": "一、核心业务指标完成情况" },
+            { "level": 2, "text": "1.1 账单云全年 ARR 与续约率" },
+            { "level": 1, "text": "二、关键项目复盘" },
+            { "level": 2, "text": "2.1 多币种结算改造与稳定性提升" },
+            { "level": 1, "text": "三、2027 年产品路线图重点" }
+          ],
+          "paragraphs": [
+            "2026 年星桥科技账单云业务保持稳健增长，全年新增企业客户 142 家，华东区续约率达到 94.6%，超额完成年初既定目标。",
+            "第三季度上线的自动化对账引擎将财务月结耗时从平均 3.5 天缩短至 6 小时，成为大客户续约与增购的核心驱动力。",
+            "在稳定性方面，全年核心结算链路可用性达 99.97%，但 10 月促销峰值期间曾暴露异步回调堆积问题，已在 v2.4 方案中彻底重构。",
+            "明年将重点推进 AI 账单核验助手、企业级 SSO 权限体系与跨境多税制支持，进一步降低中大型客户的实施交付周期。"
+          ],
+          "words": 4680,
+          "pages": 9,
+          "author": "林默",
+          "lastModifiedBy": "林默"
+        }
+      },
+      {
+        "id": "e5129a3b",
+        "name": "Q4华东区销售数据看板.xlsx",
+        "dir": "D:\\星桥科技\\数据\\经营分析",
+        "ext": "xlsx",
+        "kind": "excel",
+        "modified": "@-28m",
+        "accessed": "@-11m",
+        "size": 216540,
+        "exists": true,
+        "preview": {
+          "sheets": ["每日营收", "区域汇总", "客户续约"],
+          "activeSheet": "每日营收",
+          "grid": [
+            ["日期序号", "区域", "新增订单", "续约订单", "日销售额(万)", "回款率"],
+            ["D-01", "上海", "6", "12", "38.4", "96%"],
+            ["D-02", "杭州", "8", "10", "41.2", "94%"],
+            ["D-03", "苏州", "7", "14", "44.8", "97%"],
+            ["D-04", "上海", "5", "11", "39.6", "95%"],
+            ["D-05", "南京", "9", "13", "46.5", "93%"],
+            ["D-06", "上海", "11", "15", "52.1", "98%"],
+            ["D-07", "杭州", "10", "14", "49.3", "96%"],
+            ["D-08", "宁波", "8", "12", "47.8", "95%"],
+            ["D-09", "上海", "12", "16", "54.2", "97%"]
+          ],
+          "series": {
+            "name": "日销售额(万)",
+            "values": [
+              38.4, 41.2, 44.8, 39.6, 46.5,
+              52.1, 49.3, 47.8, 54.2, 58.6,
+              55.9, 61.4, 59.8, 63.2, 67.5,
+              64.1, 70.8, 73.4, 69.2, 76.5
+            ]
+          },
+          "rows": 94,
+          "cols": 8
+        }
+      },
+      {
+        "id": "2c7f90b5",
+        "name": "Q4星桥云业务季度汇报.pptx",
+        "dir": "D:\\星桥科技\\汇报\\2026Q4",
+        "ext": "pptx",
+        "kind": "ppt",
+        "modified": "@-42m",
+        "accessed": "@-18m",
+        "size": 3841920,
+        "exists": true,
+        "preview": {
+          "slides": [
+            {
+              "title": "星桥云 2026 Q4 业务与研发季度汇报",
+              "bullets": [
+                "汇报人：林默 · 产品研发部",
+                "时间范围：Q4 经营复盘与明年 Q1 规划"
+              ]
+            },
+            {
+              "title": "Q4 核心经营指标总览",
+              "bullets": [
+                "季度总营收 1,280 万，环比增长 18.4%",
+                "华东大区净留存率（NDR）提升至 116%",
+                "大客户平均实施周期由 21 天压缩至 13 天"
+              ]
+            },
+            {
+              "title": "核心产品交付成果",
+              "bullets": [
+                "账单系统 v2.3 全量灰度完成，零回滚",
+                "自动化对账覆盖 88% 活跃租户",
+                "移动端审批看板上线，日活占比 41%"
+              ]
+            },
+            {
+              "title": "技术架构与稳定性",
+              "bullets": [
+                "核心支付回调 P99 延迟从 620ms 降至 185ms",
+                "数据仓每日 T+1 批处理提前 90 分钟完成",
+                "建立多活演练机制，全年 P0 故障数为 0"
+              ]
+            },
+            {
+              "title": "大客户反馈与痛点洞察",
+              "bullets": [
+                "海澜数科等头部客户呼吁加强 Webhook 幂等保障",
+                "跨主体合并开票场景存在手工导出繁琐问题",
+                "沙箱环境测试数据初始化速度仍需优化"
+              ]
+            },
+            {
+              "title": "billing-api v2.4 重构亮点",
+              "bullets": [
+                "引入统一幂等键与分级指数退避重试队列",
+                "支持自定义开票模板与批量 PDF 异步打包",
+                "预计下周五完成预发压测与安全审计"
+              ]
+            },
+            {
+              "title": "2027 Q1 重点项目与资源诉求",
+              "bullets": [
+                "立项 AI 账单核验助手，计划 2 月底推出内测版",
+                "升级官网定价页与自助试用漏斗（landing-page）",
+                "申请增补 1 名数据工程师与 1 名测试开发"
+              ]
+            },
+            {
+              "title": "风险提示与下一步行动",
+              "bullets": [
+                "重点跟进华东 3 家头部客户年框续约节奏",
+                "本月内完成年度信息安全合规复审",
+                "下周二同步各研发小组 Q1 OKR 拆解"
+              ]
+            }
+          ],
+          "slideCount": 8
+        }
+      },
+      {
+        "id": "b7e21d94",
+        "name": "账单系统v2.4需求文档.docx",
+        "dir": "D:\\星桥科技\\需求\\billing-api",
+        "ext": "docx",
+        "kind": "word",
+        "modified": "@-52m",
+        "accessed": "@-25m",
+        "size": 318740,
+        "exists": true,
+        "preview": {
+          "title": "账单系统 v2.4 需求规格说明书（PRD）",
+          "headings": [
+            { "level": 1, "text": "1. 背景与业务目标" },
+            { "level": 1, "text": "2. Webhook 幂等与重试策略" },
+            { "level": 2, "text": "2.1 幂等键生成与校验规则" },
+            { "level": 1, "text": "3. 异常账单人工介入流程" },
+            { "level": 1, "text": "4. 非功能指标与验收标准" }
+          ],
+          "paragraphs": [
+            "本版本聚焦解决高并发出账场景下的回调重复投递与状态不一致问题，为海澜数科等高频调用客户提供金融级可靠性保障。",
+            "所有对外发送的账单事件必须携带 X-StarBridge-Idempotency-Key 头部，并在服务端保留 72 小时去重窗口。",
+            "当客户接收端返回 5xx 或超时时，任务队列按 30s、2m、10m、30m、2h 梯度重试，连续失败 5 次自动转入死信看板并触发告警。",
+            "验收标准：单集群 1,500 QPS 压测下重复出账率为 0，死信工单支持运营人员一键重放。"
+          ],
+          "words": 3120,
+          "pages": 6,
+          "author": "苏晴",
+          "lastModifiedBy": "林默"
+        }
+      },
+      {
+        "id": "c3a90f12",
+        "name": "周三产研对齐会议纪要.docx",
+        "dir": "D:\\星桥科技\\文档\\会议纪要",
+        "ext": "docx",
+        "kind": "word",
+        "modified": "@-3h",
+        "accessed": "@-2h",
+        "size": 124900,
+        "exists": true,
+        "preview": {
+          "title": "产研周会对齐纪要 · 第 50 周",
+          "headings": [
+            { "level": 1, "text": "一、本周发布与封板安排" },
+            { "level": 1, "text": "二、跨组依赖与风险同步" },
+            { "level": 1, "text": "三、行动项（Action Items）" }
+          ],
+          "paragraphs": [
+            "参会人：陈明远、林默、苏晴、韩泽宇、顾念、周航。记录人：苏晴。",
+            "结论 1：billing-api v2.4 今日完成代码封板，明日上午提交 QA 回归，周航负责补充 Webhook 异常场景单测。",
+            "结论 2：data-pipeline 对账任务在凌晨 2 点出现锁表抖动，韩泽宇今日下班前完成索引拆分与增量回刷验证。",
+            "结论 3：官网定价页改版先上线中英文两套方案，顾念已更新 Figma 组件库，待林默确认交互细节后合入主干。"
+          ],
+          "words": 1450,
+          "pages": 3,
+          "author": "苏晴",
+          "lastModifiedBy": "苏晴"
+        }
+      },
+      {
+        "id": "f20c7d48",
+        "name": "2027研发部门年度预算表.xlsx",
+        "dir": "D:\\星桥科技\\财务\\预算",
+        "ext": "xlsx",
+        "kind": "excel",
+        "modified": "@-4h",
+        "accessed": "@-3h",
+        "size": 184320,
+        "exists": true,
+        "preview": {
+          "sheets": ["总览", "云资源明细", "人力规划"],
+          "activeSheet": "总览",
+          "grid": [
+            ["预算科目", "2026实际(万)", "2027预算(万)", "同比变化", "负责人", "审批状态"],
+            ["研发人力成本", "380", "420", "+10.5%", "陈明远", "待终审"],
+            ["云主机与数据库", "162", "185", "+14.2%", "韩泽宇", "已初审"],
+            ["AI模型与API额度", "48", "96", "+100.0%", "林默", "待终审"],
+            ["安全合规与审计", "58", "68", "+17.2%", "赵思琪", "已通过"],
+            ["监控与SaaS工具", "49", "54", "+10.2%", "林默", "已初审"],
+            ["测试设备与真机", "36", "42", "+16.7%", "顾念", "已通过"],
+            ["团队培训与团建", "32", "35", "+9.4%", "陈明远", "已通过"]
+          ],
+          "series": {
+            "name": "2027预算(万)",
+            "values": [420, 185, 96, 68, 54, 42, 35]
+          },
+          "rows": 64,
+          "cols": 7
+        }
+      },
+      {
+        "id": "3e84b1d9",
+        "name": "AI账单助手立项评审.pptx",
+        "dir": "D:\\星桥科技\\汇报\\立项",
+        "ext": "pptx",
+        "kind": "ppt",
+        "modified": "@-1d",
+        "accessed": "@-6h",
+        "size": 2410880,
+        "exists": true,
+        "preview": {
+          "slides": [
+            {
+              "title": "AI 账单核验助手 · 立项评审",
+              "bullets": [
+                "目标：自动识别异常账单与合同条款偏差",
+                "定位：面向企业财务团队的轻量协同模块"
+              ]
+            },
+            {
+              "title": "用户调研发现的三大高频痛点",
+              "bullets": [
+                "人工核对阶梯价与折扣条款耗时占月结 45%",
+                "跨系统导出 CSV 格式不统一，极易漏项",
+                "异常差异缺乏可追溯的自然语言解释"
+              ]
+            },
+            {
+              "title": "产品形态与核心交互",
+              "bullets": [
+                "一键上传 PDF 合同与月度流水表自动比对",
+                "高风险差异项高亮并附原始条款定位",
+                "支持财务一键生成复核工单同步销售"
+              ]
+            },
+            {
+              "title": "技术方案与数据安全边界",
+              "bullets": [
+                "租户数据脱敏处理，金额字段本地规则引擎兜底",
+                "支持私有化客户接入内网模型网关",
+                "端到端审计日志留存 180 天"
+              ]
+            },
+            {
+              "title": "研发里程碑（8 周交付）",
+              "bullets": [
+                "W1-W2：合同解析管线与评测集构建",
+                "W3-W5：差异核验工作台与工单闭环",
+                "W6-W8：邀请 5 家种子客户灰度试用"
+              ]
+            },
+            {
+              "title": "投入产出与商业化预估",
+              "bullets": [
+                "投入：3 名全栈与算法工程师并行 2 个月",
+                "预期：作为高级版增值模块，带动 ARPU 提升 15%"
+              ]
+            }
+          ],
+          "slideCount": 6
+        }
+      },
+      {
+        "id": "d84b6e51",
+        "name": "云服务年度框架合同草案.docx",
+        "dir": "D:\\星桥科技\\法务\\合同草案",
+        "ext": "docx",
+        "kind": "word",
+        "modified": "@-1d",
+        "accessed": "@-19h",
+        "size": 267120,
+        "exists": true,
+        "preview": {
+          "title": "星桥云企业版年度服务框架协议（草案 v3）",
+          "headings": [
+            { "level": 1, "text": "第一条 服务内容与计费方式" },
+            { "level": 1, "text": "第二条 服务等级协议（SLA）" },
+            { "level": 1, "text": "第三条 数据保密与知识产权" },
+            { "level": 1, "text": "第四条 违约责任与争议解决" }
+          ],
+          "paragraphs": [
+            "甲方：海澜数科信息有限公司；乙方：上海星桥科技有限公司。本协议自双方授权代表签字盖章之日起生效，有效期十二个月。",
+            "乙方承诺核心账单接口月度可用性不低于 99.95%，因计划内维护导致的停机需提前五个工作日书面通知甲方。",
+            "双方确认，甲方业务数据所有权始终归甲方所有，合同终止后三十日内乙方须协助完成全量数据导出并彻底销毁副本。"
+          ],
+          "words": 5840,
+          "pages": 12,
+          "author": "赵思琪",
+          "lastModifiedBy": "许嘉宁"
+        }
+      },
+      {
+        "id": "19a6e4c7",
+        "name": "12月研发值班排班表.xlsx",
+        "dir": "D:\\星桥科技\\团队\\排班",
+        "ext": "xlsx",
+        "kind": "excel",
+        "modified": "@-2d",
+        "accessed": "@-22h",
+        "size": 68420,
+        "exists": true,
+        "preview": {
+          "sheets": ["值班表", "应急联系人"],
+          "activeSheet": "值班表",
+          "grid": [
+            ["周次", "主值班", "备值班", "数据保障", "备注"],
+            ["第49周", "林默", "周航", "韩泽宇", "大促平滑期"],
+            ["第50周", "周航", "林默", "韩泽宇", "v2.4封板周"],
+            ["第51周", "韩泽宇", "陈明远", "林默", "常规发布"],
+            ["第52周", "顾念", "周航", "韩泽宇", "元旦前封网"],
+            ["元旦值守", "林默", "陈明远", "韩泽宇", "远程待命"]
+          ],
+          "series": null,
+          "rows": 32,
+          "cols": 5
+        }
+      },
+      {
+        "id": "4a51c3e2",
+        "name": "星桥科技2026信息安全合规手册.pdf",
+        "dir": "D:\\星桥科技\\制度\\合规",
+        "ext": "pdf",
+        "kind": "pdf",
+        "modified": "@-4d",
+        "accessed": "@-1d",
+        "size": 5248910,
+        "exists": true,
+        "preview": {
+          "pages": 28
+        }
+      }
+    ]
+  },
+  "mail": {
+    "ok": true,
+    "configured": true,
+    "account": "linmo@starbridge.cn",
+    "updated": "@-2m",
+    "unread": 5,
+    "total": 1286,
+    "messages": [
+      {
+        "id": "94821",
+        "from": "许嘉宁",
+        "fromAddr": "xujianing@starbridge.cn",
+        "subject": "Re: 华东大客户年框续约报价确认",
+        "date": "@-12m",
+        "snippet": "林默，下午 4:30 和海澜数科王总通电话前麻烦看下附件里的阶梯报价表，他们希望把 Webhook 专属队列包含进年框里。",
+        "unread": true,
+        "flagged": true,
+        "hasAttachment": true
+      },
+      {
+        "id": "94820",
+        "from": "陈明远",
+        "fromAddr": "chenmy@starbridge.cn",
+        "subject": "下午 14:30 billing-api v2.4 评审议程微调",
+        "date": "@-27m",
+        "snippet": "评审先过一遍幂等键设计和数据库迁移回滚方案，压测报告留 15 分钟集中讨论，辛苦提前把测试环境数据准备好。",
+        "unread": true,
+        "flagged": false,
+        "hasAttachment": false
+      },
+      {
+        "id": "94819",
+        "from": "赵思琪",
+        "fromAddr": "zhaosiqi@starbridge.cn",
+        "subject": "[审批通过] 12月差旅与云服务测试报销单 #BX-2048",
+        "date": "@-54m",
+        "snippet": "您提交的杭州客户现场支持差旅费及测试云主机费用合计 ¥3,420.00 已完成财务复核，将于本周五随批次打款。",
+        "unread": true,
+        "flagged": false,
+        "hasAttachment": true
+      },
+      {
+        "id": "94818",
+        "from": "GitHub",
+        "fromAddr": "notifications@github.com",
+        "subject": "[starbridge/billing-api] PR #418 merged: Add idempotency key to invoice webhook",
+        "date": "@-1h",
+        "snippet": "zhouhang merged 4 commits into main. All 186 unit tests and integration checks passed in 2m 14s.",
+        "unread": true,
+        "flagged": false,
+        "hasAttachment": false
+      },
+      {
+        "id": "94817",
+        "from": "王启明",
+        "fromAddr": "qiming.wang@hailantech.example",
+        "subject": "Feedback on Sandbox API latency & Q1 rollout timeline",
+        "date": "@-2h",
+        "snippet": "Hi Lin, our QA team tested the new sandbox endpoints this morning. Average latency looks great, just one question on rate limits.",
+        "unread": true,
+        "flagged": true,
+        "hasAttachment": false
+      },
+      {
+        "id": "94816",
+        "from": "苏晴",
+        "fromAddr": "suqing@starbridge.cn",
+        "subject": "第50周产品周报 & 下周需求优先级清单",
+        "date": "@-3h",
+        "snippet": "各位好，本周核心进度已同步在附件表格中。重点关注账单 v2.4 封板与 AI 核验助手立项排期，欢迎补充意见。",
+        "unread": false,
+        "flagged": false,
+        "hasAttachment": true
+      },
+      {
+        "id": "94815",
+        "from": "CloudGrid Monitor",
+        "fromAddr": "alerts@cloudgrid.example",
+        "subject": "[Resolved] sh-prod-db-02 read replica lag returned to normal",
+        "date": "@-4h",
+        "snippet": "Alert cleared: replication lag on sh-prod-db-02 dropped below 120ms for 10 consecutive minutes. Peak lag was 4.8s.",
+        "unread": false,
+        "flagged": false,
+        "hasAttachment": false
+      },
+      {
+        "id": "94814",
+        "from": "顾念",
+        "fromAddr": "gunian@starbridge.cn",
+        "subject": "Landing Page 新版首屏视觉稿已同步 Figma",
+        "date": "@-5h",
+        "snippet": "按照昨天讨论调整了定价卡片的层级对比度，暗色模式也补齐了 token，方便的话看下是否可以直接切图开发。",
+        "unread": false,
+        "flagged": false,
+        "hasAttachment": false
+      },
+      {
+        "id": "94813",
+        "from": "星桥科技 HR",
+        "fromAddr": "hr@starbridge.cn",
+        "subject": "关于2026年度绩效自评截止时间与年终体检预约的通知",
+        "date": "@-1d",
+        "snippet": "温馨提示：年度自评系统将于下周三 18:00 关闭；今年体检套餐新增了颈椎核磁选项，请在本月底前完成预约。",
+        "unread": false,
+        "flagged": false,
+        "hasAttachment": false
+      },
+      {
+        "id": "94812",
+        "from": "韩泽宇",
+        "fromAddr": "hanzeyu@starbridge.cn",
+        "subject": "data-pipeline 每日对账报表延迟根因分析",
+        "date": "@-1d",
+        "snippet": "排查完毕，主要是上游订单宽表缺少联合索引导致全表扫描。已提交优化脚本，预计明早批处理耗时减半。",
+        "unread": false,
+        "flagged": false,
+        "hasAttachment": true
+      },
+      {
+        "id": "94811",
+        "from": "周航",
+        "fromAddr": "zhouhang@starbridge.cn",
+        "subject": "入职第一周环境搭建完成 & 账单模块阅读笔记",
+        "date": "@-2d",
+        "snippet": "林默哥好，本地开发环境和测试用例都已经跑通，整理了一份账单状态机流转图放在文档里，想请您帮忙看看理解对不对。",
+        "unread": false,
+        "flagged": false,
+        "hasAttachment": false
+      },
+      {
+        "id": "94810",
+        "from": "Stripe Partner Team",
+        "fromAddr": "partners@stripe.example",
+        "subject": "Monthly Settlement & Webhook API Deprecation Notice",
+        "date": "@-3d",
+        "snippet": "Your monthly settlement summary is ready. Please note that legacy webhook signature v1 will be sunset next quarter.",
+        "unread": false,
+        "flagged": true,
+        "hasAttachment": true
+      }
+    ]
+  },
+  "agents": {
+    "ok": true,
+    "updated": "@-0m",
+    "running": {
+      "claude": true,
+      "codex": true,
+      "agy": true
+    },
+    "sessions": [
+      {
+        "agent": "claude",
+        "id": "cl-8a42f1c9",
+        "project": "billing-api",
+        "cwd": "E:\\work\\starbridge\\billing-api",
+        "title": "为账单 Webhook 增加幂等键校验与指数退避重试队列",
+        "lastUser": "把重试上限改成 5 次，超过后写入 dead_letter_events 并补齐单测",
+        "lastText": "已更新 retryWorker.ts 的最大重试逻辑和死信表落库，正在运行 pytest 验证并发重放用例。",
+        "lastTool": "Bash: pytest tests/test_invoice_retry.py -q",
+        "toolCalls": 38,
+        "turns": 9,
+        "model": "claude-opus-4-6",
+        "startedAt": "@-42m",
+        "updatedAt": "@-0m",
+        "state": "working",
+        "plan": [
+          { "content": "梳理现有 Webhook 投递与失败记录表结构", "status": "completed" },
+          { "content": "实现 X-StarBridge-Idempotency-Key 校验中间件", "status": "completed" },
+          { "content": "接入 5 级指数退避调度与死信队列写入", "status": "completed" },
+          { "content": "补充并发重放与超时降级集成测试", "status": "in_progress" },
+          { "content": "更新 OpenAPI 文档与变更日志", "status": "pending" }
+        ],
+        "tokens": 142800
+      },
+      {
+        "agent": "codex",
+        "id": "cx-3f91b7e0",
+        "project": "data-pipeline",
+        "cwd": "E:\\work\\starbridge\\data-pipeline",
+        "title": "优化 fct_daily_revenue 增量合并 SQL 解决凌晨锁表问题",
+        "lastUser": "按 tenant_id 和 biz_date 拆分分区，跑一下 dbt test 看数据一致性",
+        "lastText": "已将全量覆盖改为按日增量 merge，并添加复合索引脚本，正在执行 dbt 数据质量校验。",
+        "lastTool": "shell: dbt test --select fct_daily_revenue",
+        "toolCalls": 24,
+        "turns": 6,
+        "model": "gpt-5.3-codex",
+        "startedAt": "@-28m",
+        "updatedAt": "@-1m",
+        "state": "working",
+        "plan": [
+          { "content": "定位凌晨 02:00 对账宽表慢查询执行计划", "status": "completed" },
+          { "content": "改写 fct_daily_revenue 为按日增量 merge 模型", "status": "completed" },
+          { "content": "运行 dbt test 与近 7 天口径核对", "status": "in_progress" },
+          { "content": "输出上线回滚脚本与监控指标清单", "status": "pending" }
+        ],
+        "tokens": 96400
+      },
+      {
+        "agent": "agy",
+        "id": "ag-7d20e5a4",
+        "project": "landing-page",
+        "cwd": "E:\\work\\starbridge\\landing-page",
+        "title": "重构官网定价页组件并对齐暗色模式设计 token",
+        "lastUser": "把企业版年付切换动效加上，顺便检查移动端卡片间距",
+        "lastText": "定价切换与移动端断点都已改完。企业版 CTA 按钮你想跳到预约演示弹窗，还是直接跳联系销售页？",
+        "lastTool": "edit_file: src/components/PricingGrid.tsx",
+        "toolCalls": 31,
+        "turns": 8,
+        "model": "gemini-3.5-pro",
+        "startedAt": "@-55m",
+        "updatedAt": "@-6m",
+        "state": "waiting",
+        "plan": [
+          { "content": "同步 Figma 新版亮暗主题色板 token", "status": "completed" },
+          { "content": "实现月付/年付平滑切换与折扣标签", "status": "completed" },
+          { "content": "确认企业版 CTA 跳转交互并补齐埋点", "status": "in_progress" },
+          { "content": "执行生产构建并校验响应式截图", "status": "pending" }
+        ],
+        "tokens": 118500
+      },
+      {
+        "agent": "claude",
+        "id": "cl-5c18d3b2",
+        "project": "mobile-app",
+        "cwd": "E:\\work\\starbridge\\mobile-app",
+        "title": "排查 iOS 审批推送点击后冷启动未直达详情页的问题",
+        "lastUser": "看看 PushHandler 里 Universal Link 和通知路由是不是冲突了",
+        "lastText": "定位到根因：冷启动时路由树尚未挂载，deepLink 被初始登录态检查清空了。要改为持久化 pendingRoute 等主栈就绪后消费吗？",
+        "lastTool": "Read: ios/StarBridge/PushHandler.swift",
+        "toolCalls": 19,
+        "turns": 5,
+        "model": "claude-sonnet-4-6",
+        "startedAt": "@-1h",
+        "updatedAt": "@-19m",
+        "state": "waiting",
+        "plan": [
+          { "content": "复现推送冷启动丢失路由参数路径", "status": "completed" },
+          { "content": "设计待消费路由队列并等待登录态恢复", "status": "in_progress" },
+          { "content": "验证 iOS/Android 推送直达审批详情", "status": "pending" }
+        ],
+        "tokens": 74200
+      },
+      {
+        "agent": "codex",
+        "id": "cx-9b04a6d8",
+        "project": "billing-api",
+        "cwd": "E:\\work\\starbridge\\billing-api",
+        "title": "在预发环境演练 v2.4 数据库字段迁移脚本",
+        "lastUser": "跑一下 staging 库的 dry-run 迁移检查有没有锁超时",
+        "lastText": "执行失败：迁移 20261214_add_idempotency_idx 在 staging 报错 relation \"invoice_webhooks\" already has index \"idx_webhook_idem\"。",
+        "lastTool": "shell: npm run migrate:staging",
+        "toolCalls": 29,
+        "turns": 7,
+        "model": "gpt-5.3-codex",
+        "startedAt": "@-2h",
+        "updatedAt": "@-34m",
+        "state": "error",
+        "plan": [
+          { "content": "检查新迁移脚本与线上 schema 差异", "status": "completed" },
+          { "content": "为索引创建语句增加 CONCURRENTLY 选项", "status": "completed" },
+          { "content": "在 staging 执行干跑并验证幂等性", "status": "in_progress" },
+          { "content": "记录迁移耗时并贴入评审文档", "status": "pending" }
+        ],
+        "tokens": 88100
+      },
+      {
+        "agent": "agy",
+        "id": "ag-2e67c9f1",
+        "project": "data-pipeline",
+        "cwd": "E:\\work\\starbridge\\data-pipeline",
+        "title": "梳理全链路财务对账表血缘关系并输出审计文档",
+        "lastUser": "把各上游表的 SLA 和负责人也补进 Markdown 表格里",
+        "lastText": "已完成全部 14 张核心宽表的上下游血缘梳理，并生成 docs/lineage-audit.md，包含 SLA 时限与值班负责人。",
+        "lastTool": "write_file: docs/lineage-audit.md",
+        "toolCalls": 46,
+        "turns": 11,
+        "model": "gemini-3.5-pro",
+        "startedAt": "@-3h",
+        "updatedAt": "@-2h",
+        "state": "idle",
+        "plan": [
+          { "content": "扫描 dbt models 与 Airflow DAG 依赖图", "status": "completed" },
+          { "content": "提取财务月结强依赖核心表清单", "status": "completed" },
+          { "content": "核对各表上游同步 SLA 与告警阈值", "status": "completed" },
+          { "content": "生成血缘关系 Mermaid 图与负责人表", "status": "completed" },
+          { "content": "写入 docs/lineage-audit.md 并校对链接", "status": "completed" }
+        ],
+        "tokens": 164900
+      },
+      {
+        "agent": "claude",
+        "id": "cl-1d75e0a3",
+        "project": "landing-page",
+        "cwd": "E:\\work\\starbridge\\landing-page",
+        "title": "优化官网首屏 LCP 与字体子集加载性能",
+        "lastUser": "把首屏 Hero 图换成 AVIF 预加载，测一下 Lighthouse 分数",
+        "lastText": "已完成 Hero 资源预加载与中文字体按需分片，Lighthouse Performance 从 78 提升至 96，LCP 降至 1.2s。",
+        "lastTool": "Bash: npx lighthouse http://localhost:3000 --quiet",
+        "toolCalls": 27,
+        "turns": 6,
+        "model": "claude-sonnet-4-6",
+        "startedAt": "@-6h",
+        "updatedAt": "@-5h",
+        "state": "idle",
+        "plan": [
+          { "content": "采集首屏关键渲染路径火焰图", "status": "completed" },
+          { "content": "压缩 Hero 图为 AVIF 并添加 preload", "status": "completed" },
+          { "content": "拆分中文字体子集并启用 font-display: swap", "status": "completed" },
+          { "content": "复测 Lighthouse 核心指标达标", "status": "completed" }
+        ],
+        "tokens": null
+      },
+      {
+        "agent": "codex",
+        "id": "cx-6f33b8c5",
+        "project": "mobile-app",
+        "cwd": "E:\\work\\starbridge\\mobile-app",
+        "title": "修复移动端多币种千分位格式化在日元场景下显示小数点",
+        "lastUser": "把 JPY 和 KRW 的小数位统一设为 0 并加回归测试",
+        "lastText": "已修复 formatCurrency 对零小数位币种的处理，补充了 12 条边界单元测试，全部通过。",
+        "lastTool": "shell: npx jest src/utils/currency.test.ts",
+        "toolCalls": 14,
+        "turns": 4,
+        "model": "gpt-5.3-codex",
+        "startedAt": "@-1d",
+        "updatedAt": "@-1d",
+        "state": "idle",
+        "plan": [],
+        "tokens": 41300
+      }
+    ]
+  },
+  "calendar": {
+    "ok": true,
+    "updated": "@-4m",
+    "events": [
+      {
+        "title": "billing-api v2.4 版本代码封板日",
+        "start": "@day+0 00:00",
+        "end": "@day+1 00:00",
+        "allDay": true,
+        "location": "",
+        "source": "研发排期"
+      },
+      {
+        "title": "产研每日站会",
+        "start": "@day+0 09:45",
+        "end": "@day+0 10:00",
+        "allDay": false,
+        "location": "3F 玻璃房 / 飞书会议",
+        "source": "工作日历"
+      },
+      {
+        "title": "团队午餐 · 欢迎新同学周航",
+        "start": "@day+0 12:10",
+        "end": "@day+0 13:15",
+        "allDay": false,
+        "location": "园区 B 座二楼粤菜馆",
+        "source": "个人日程"
+      },
+      {
+        "title": "billing-api v2.4 技术方案评审",
+        "start": "@day+0 14:30",
+        "end": "@day+0 15:30",
+        "allDay": false,
+        "location": "5F 星海会议室",
+        "source": "工作日历"
+      },
+      {
+        "title": "客户电话 · 海澜数科年框续约与 SLA 对齐",
+        "start": "@day+0 16:30",
+        "end": "@day+0 17:15",
+        "allDay": false,
+        "location": "腾讯会议 882-419-032",
+        "source": "工作日历"
+      },
+      {
+        "title": "1on1 · 与陈明远（年度复盘）",
+        "start": "@day+1 10:00",
+        "end": "@day+1 10:45",
+        "allDay": false,
+        "location": "4F 咖啡角",
+        "source": "工作日历"
+      },
+      {
+        "title": "Q4 季度汇报 PPT 预演",
+        "start": "@day+1 15:00",
+        "end": "@day+1 16:00",
+        "allDay": false,
+        "location": "6F 大会议室",
+        "source": "工作日历"
+      }
+    ]
+  },
+  "todo": {
+    "ok": true,
+    "file": "E:\\Claude\\office-desk\\server\\data\\todo.md",
+    "items": [
+      {
+        "line": 3,
+        "text": "修复 staging 迁移索引冲突并同步评审文档",
+        "done": false,
+        "due": "@day-1",
+        "tag": "研发"
+      },
+      {
+        "line": 4,
+        "text": "核对海澜数科阶梯报价表并准备 16:30 客户电话",
+        "done": false,
+        "due": "@day+0",
+        "tag": "客户"
+      },
+      {
+        "line": 5,
+        "text": "回复 landing-page 企业版 CTA 跳转交互方案",
+        "done": false,
+        "due": "@day+0",
+        "tag": "前端"
+      },
+      {
+        "line": 6,
+        "text": "打磨 Q4 季度汇报 PPT 第 5-7 页数据口径",
+        "done": false,
+        "due": "@day+1",
+        "tag": "汇报"
+      },
+      {
+        "line": 7,
+        "text": "提交 2026 年度绩效自评并预约年底体检",
+        "done": false,
+        "due": "@day+4",
+        "tag": "个人"
+      },
+      {
+        "line": 8,
+        "text": "审核周航提交的账单状态机阅读笔记",
+        "done": true,
+        "due": "@day+0",
+        "tag": "团队"
+      },
+      {
+        "line": 9,
+        "text": "确认 12 月差旅报销单 #BX-2048 财务过审状态",
+        "done": true,
+        "due": null,
+        "tag": "财务"
+      }
+    ]
+  },
+  "system": {
+    "ok": true,
+    "cpu": 24.6,
+    "cpuName": "AMD Ryzen 7 7840HS w/ Radeon 780M",
+    "cores": 16,
+    "mem": {
+      "used": 18426757120,
+      "total": 34359738368
+    },
+    "disks": [
+      {
+        "name": "C:",
+        "free": 148236500992,
+        "total": 511970746368
+      },
+      {
+        "name": "D:",
+        "free": 612489216000,
+        "total": 1000202039296
+      }
+    ],
+    "net": {
+      "up": 48200,
+      "down": 612480
+    },
+    "uptime": 29460,
+    "battery": {
+      "percent": 86,
+      "charging": true
+    },
+    "host": "STARBRIDGE-LM07"
+  },
+  "weather": {
+    "ok": true,
+    "configured": true,
+    "city": "上海",
+    "temp": 14.5,
+    "code": 2,
+    "wind": 14,
+    "humidity": 58,
+    "high": 17,
+    "low": 8,
+    "hourly": [
+      { "t": "@+1h", "temp": 15, "code": 2, "pop": 10 },
+      { "t": "@+2h", "temp": 14, "code": 2, "pop": 15 },
+      { "t": "@+3h", "temp": 13, "code": 3, "pop": 20 },
+      { "t": "@+4h", "temp": 12, "code": 3, "pop": 25 },
+      { "t": "@+5h", "temp": 11, "code": 61, "pop": 45 },
+      { "t": "@+6h", "temp": 10, "code": 61, "pop": 55 },
+      { "t": "@+7h", "temp": 10, "code": 3, "pop": 30 },
+      { "t": "@+8h", "temp": 9, "code": 2, "pop": 15 },
+      { "t": "@+9h", "temp": 9, "code": 1, "pop": 10 },
+      { "t": "@+10h", "temp": 8, "code": 1, "pop": 5 },
+      { "t": "@+11h", "temp": 8, "code": 0, "pop": 5 },
+      { "t": "@+12h", "temp": 9, "code": 1, "pop": 5 }
+    ]
+  },
+  "files": {
+    "ok": true,
+    "downloads": [
+      {
+        "id": "71b3e904",
+        "name": "海澜数科_年框阶梯报价表_v2.xlsx",
+        "size": 94210,
+        "modified": "@-15m",
+        "kind": "excel"
+      },
+      {
+        "id": "82c4f015",
+        "name": "第50周产品周报_星桥云.pdf",
+        "size": 1482900,
+        "modified": "@-3h",
+        "kind": "pdf"
+      },
+      {
+        "id": "93d5a126",
+        "name": "figma-pricing-tokens-dark.json",
+        "size": 18432,
+        "modified": "@-5h",
+        "kind": "other"
+      },
+      {
+        "id": "04e6b237",
+        "name": "2026年终体检套餐说明.docx",
+        "size": 312400,
+        "modified": "@-1d",
+        "kind": "word"
+      },
+      {
+        "id": "15f7c348",
+        "name": "cloudgrid-sla-report-nov.pdf",
+        "size": 842160,
+        "modified": "@-2d",
+        "kind": "pdf"
+      }
+    ],
+    "screenshots": [
+      {
+        "id": "66a8d459",
+        "name": "屏幕截图 账单重试压测监控曲线.png",
+        "modified": "@-22m"
+      },
+      {
+        "id": "77b9e56a",
+        "name": "屏幕截图 官网暗色定价页预览.png",
+        "modified": "@-4h"
+      },
+      {
+        "id": "88c0f67b",
+        "name": "屏幕截图 慢查询执行计划对比.png",
+        "modified": "@-1d"
+      }
+    ]
+  }
+}

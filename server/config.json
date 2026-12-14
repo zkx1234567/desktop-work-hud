@@ -1,0 +1,6 @@
+{
+  "port":8996,
+  "intervals":{"system":3,"agents":5,"office":30,"mail":120,"calendar":300,"weather":1800,"files":30,"todo":2},
+  "watchDirs":["~/Desktop","~/Documents"],
+  "mail":{},"calendar":[],"weather":{}
+}

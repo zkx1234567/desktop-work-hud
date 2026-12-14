@@ -1,0 +1,9 @@
+# 个人数据与本地产物
+server/config.local.json
+server/data/
+briefs/
+shots/
+dist/
+we/
+node_modules/
+*.tmp

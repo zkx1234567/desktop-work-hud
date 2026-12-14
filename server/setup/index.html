@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeskHUD 本机服务设置</title><link rel="stylesheet" href="/setup/setup.css"></head>
+<body><main>
+<header><h1>工位 DeskHUD <small>本机服务设置 · Local service setup</small></h1>
+<p class="lead">这里的设置只保存在你自己的电脑上（<code id="dir">…</code>\config.local.json），不会上传到任何地方。邮箱密码只发给你填写的邮件服务器。<br>
+Settings stay on this PC. Your mail password is sent only to the mail server you enter.</p></header>
+
+<section id="status"><h2>运行状态 Status</h2><ul id="st"></ul></section>
+
+<form id="f" autocomplete="off">
+<section><h2>天气 Weather</h2>
+ <div class="row"><input id="cityq" placeholder="输入城市名搜索，例如 上海 / Shanghai"><button type="button" id="citygo">搜索</button></div>
+ <ul id="cities" class="pick"></ul>
+ <div class="grid3"><label>城市 City<input id="city"></label><label>纬度 Lat<input id="lat" inputmode="decimal"></label><label>经度 Lon<input id="lon" inputmode="decimal"></label></div>
+ <p class="hint">天气来自 Open-Meteo，免费、无需账号。清空纬度经度即关闭。</p>
+</section>
+
+<section><h2>邮箱 Mail (IMAP)</h2>
+ <div class="chips" id="presets"></div>
+ <div class="grid3"><label class="w2">服务器 Host<input id="host" placeholder="imap.qq.com"></label><label>端口 Port<input id="port" value="993"></label></div>
+ <div class="grid3"><label class="w2">账号 Account<input id="user" placeholder="name@example.com"></label><label>文件夹 Folder<input id="mailbox" value="INBOX"></label></div>
+ <label>授权码 / 应用专用密码 App password<input id="pass" type="password" autocomplete="new-password"></label>
+ <p class="hint" id="passhint">QQ、163、Gmail、Outlook 等都要先在邮箱网页版的设置里开启 IMAP，并生成"授权码 / 应用专用密码"，不要填登录密码。DeskHUD 只读取最近邮件的标题，不会改动或发送邮件。</p>
+ <label class="ck"><input type="checkbox" id="clearPass"> 删除已保存的密码 Remove saved password</label>
+</section>
+
+<section><h2>日历 Calendar (ICS)</h2>
+ <div id="cals"></div><button type="button" id="addcal" class="ghost">＋ 添加日历</button>
+ <p class="hint">在 Outlook / Google / 飞书 / 钉钉 / 企业微信日历里找"订阅链接"或"ICS 地址"，以 https:// 或 webcal:// 开头。</p>
+</section>
+
+<section><h2>文档目录 Document folders</h2>
+ <textarea id="dirs" rows="3" placeholder="~/Desktop&#10;~/Documents"></textarea>
+ <p class="hint">除了 Office 最近使用记录外，额外扫描这些目录里的 Word / Excel / PPT / PDF（每行一个，只看两层）。</p>
+</section>
+
+<div class="bar"><button id="save">保存并应用 Save</button><span id="msg"></span></div>
+</form>
+<footer>卸载 Uninstall：运行安装目录里的 <code>uninstall.cmd</code>。Agent 进度、Office 最近文档、系统状态无需设置，自动读取。</footer>
+</main><script src="/setup/setup.js"></script></body></html>

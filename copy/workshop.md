@@ -1,0 +1,71 @@
+# Wallpaper Engine 创意工坊发布文案
+
+---
+
+## 标题 / Title
+
+- **中文标题**：工位 DeskHUD — 办公桌面仪表盘（Office 预览 · AI Agent 看板 · 日程待办）
+- **英文标题**：DeskHUD — Office Productivity Dashboard (Office Previews · AI Agents · Schedule & Tasks)
+- **双语合用标题（推荐）**：工位 DeskHUD · Office & AI Agent Desktop HUD
+
+---
+
+## 创意工坊简介（中文）
+
+工位 DeskHUD 把桌面变成清爽的办公仪表盘，日常信息一屏掌控：
+
+• 工时进度：时钟、农历节气、下班倒计时与午休提醒
+• Office 预览：Word/Excel/PPT/PDF 纸页摘要，点击打开
+• Agent 看板：追踪 Claude Code / Codex / agy 进度
+• 邮件日程待办：IMAP 只读收件箱、ICS 日程、一键勾选待办
+• 系统与专注：硬件网速、天气、最近截图与番茄钟
+
+全本机只读、不上传数据，支持主题与多布局定制。
+
+提示：需运行本机采集服务，未运行时显示演示数据。
+
+---
+
+## Workshop Description (English)
+
+Turn your desktop into a calm, all-in-one productivity cockpit. DeskHUD surfaces the tools and updates you check all day in clean translucent cards—no more alt-tabbing across a dozen windows:
+
+• Workday Pulse: Live clock, lunar calendar & 24 solar terms, shift progress bar, lunch indicator, and clock-out countdown.
+• Office Paper Previews: Miniature cards for recent Word, Excel, PowerPoint, and PDF files—complete with excerpts, 10×6 sheet grids, sparklines, and slide outlines. Click to open instantly.
+• AI Agent Board: Track Claude Code, Codex, and Antigravity sessions grouped by project, with live status, plan checklists, and last tool calls.
+• Inbox, Calendar & Tasks: Read-only IMAP inbox preview, ICS meeting countdowns, and interactive Markdown checklists you can tick off right on your wallpaper.
+• System & Focus: CPU, RAM, disk, network, battery telemetry, Open-Meteo weather (no API key), recent downloads/screenshots, and a built-in Pomodoro timer.
+
+Privacy-first by design: runs 100% locally on 127.0.0.1 with read-only access and zero cloud uploads. Customize themes, accent colors, layouts, work hours, and module visibility in Wallpaper Engine properties.
+
+Note: Requires the local collector service for live data; displays built-in demo data when the service is not running.
+
+---
+
+## 标签与分类建议 / Tags & Metadata
+
+- **类型 / Type**：Web（网页）
+- **分级 / Age Rating**：Everyone（全年龄）
+- **分辨率 / Resolution**：Dynamic / Responsive（适配 1080p · 2K · 4K · 带鱼屏）
+- **分类标签 / Genre Tags**：
+  - `Technology`
+  - `Minimalist`
+  - `Customizable`
+  - `Unspecified` / `Utility`
+- **关键词 / Search Keywords**：
+  - 中文：`办公`、`桌面仪表盘`、`HUD`、`时钟`、`待办`、`日程`、`天气`、`系统监控`、`番茄钟`、`Office`、`效率`、`AI Agent`
+  - English: `DeskHUD`, `Office`, `Productivity`, `Dashboard`, `HUD`, `Clock`, `Calendar`, `Todo`, `Weather`, `System Monitor`, `Pomodoro`, `Minimal`, `Developer`, `AI Agent`
+
+---
+
+## 显示你自己的数据 · Show your own data
+
+壁纸默认显示演示数据。要显示你自己的 Office 文档、邮件、日历和 Agent 进度，需要装一个只在本机运行的小服务：
+
+1. 下载 **DeskHUD-Service.zip**（链接：〔发布后填写〕），解压
+2. 双击 `setup.cmd`：没有 Node.js 时会从 nodejs.org 官方下载便携版并校验 SHA256；装到 `%LOCALAPPDATA%\DeskHUD`，登录自动启动，无需管理员权限
+3. 在自动打开的 `http://127.0.0.1:8996/setup` 里按需填写天气城市、邮箱 IMAP 授权码、日历 ICS
+
+服务只监听 127.0.0.1，不上传任何数据；卸载运行 `%LOCALAPPDATA%\DeskHUD\uninstall.cmd`。
+
+The wallpaper shows demo data by default. To see your own documents, mail, calendar and agents, download **DeskHUD-Service.zip** (link: TBD), unzip, double-click `setup.cmd`, then fill in the settings page that opens. Local-only (127.0.0.1), no admin rights, uninstall with `%LOCALAPPDATA%\DeskHUD\uninstall.cmd`.

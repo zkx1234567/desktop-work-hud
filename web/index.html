@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工位 DeskHUD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+<canvas id="glassbg"></canvas>
+<div id="bg"><div class="bg-img"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div></div>
+
+<div id="stage">
+  <div id="grid">
+    <!-- 左列：时间 / 日程 / 待办 -->
+    <section class="col c1">
+      <div class="panel p-clock" id="p-clock"></div>
+      <div class="panel p-cal" id="p-cal" data-mod="calendar"></div>
+      <div class="panel p-todo" id="p-todo" data-mod="todo"></div>
+    </section>
+
+    <!-- 中列：文档 / Agent -->
+    <section class="col c2">
+      <div class="panel p-office" id="p-office" data-mod="office"></div>
+      <div class="panel p-agents" id="p-agents" data-mod="agents"></div>
+    </section>
+
+    <!-- 右列：天气系统 / 邮件 / 文件 / 专注 -->
+    <section class="col c3">
+      <div class="row2">
+        <div class="panel p-weather" id="p-weather" data-mod="weather"></div>
+        <div class="panel p-focus" id="p-focus" data-mod="focus"></div>
+      </div>
+      <div class="panel p-mail" id="p-mail" data-mod="mail"></div>
+      <div class="panel p-sys" id="p-sys" data-mod="system"></div>
+      <div class="panel p-files" id="p-files" data-mod="files"></div>
+    </section>
+  </div>
+  <footer id="foot"><span id="conn"></span><span id="tip"></span></footer>
+  <div id="toast"></div>
+</div>
+
+<script src="strings.js"></script>
+<script src="demo-data.js"></script>
+<script src="glassbg.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

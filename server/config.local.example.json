@@ -1,0 +1,5 @@
+{
+  "mail":{"type":"imap","host":"imap.example.com","port":993,"user":"me@example.com","pass":"YOUR_APP_PASSWORD","mailbox":"INBOX","limit":12},
+  "calendar":[{"name":"工作日历","ics":"https://example.com/calendar.ics"}],
+  "weather":{"city":"北京","latitude":39.9,"longitude":116.4}
+}
