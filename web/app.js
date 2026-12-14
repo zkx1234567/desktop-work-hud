@@ -93,12 +93,12 @@ function setConn() {
 const TUTORIAL_URL = 'https://github.com/zkx1234567/deskhud#readme';
 function renderOnboard() {
   const ob = $('#onboard'); ob.dataset.lang = P.lang;
-  const steps = [1, 2, 3, 4].map(i => `<li><i>${i}</i><div><b>${esc(t('onb.s' + i))}</b><span>${esc(t('onb.s' + i + 'd'))}</span>${i === 1 ? `<button class="dl" data-act="dl">${esc(t('status.copyLink'))}</button>` : ''}</div></li>`).join('');
+  const steps = [1, 2, 3, 4].map(i => `<li><i>${i}</i><div><b>${esc(t('onb.s' + i))}</b><span>${esc(t('onb.s' + i + 'd'))}</span>${i === 1 ? `<div class="onb-get"><a class="dl" data-act="dl" href="${DL_URL}" target="_blank" rel="noopener">${esc(t('status.copyLink'))}</a><span class="manual">${esc(t('onb.manual'))} <code>${SHORT_URL}</code></span></div>` : ''}</div></li>`).join('');
   ob.innerHTML = `<div class="onb">
     <div class="onb-hd"><span class="onb-ico">⌁</span><div><h2>${esc(t('onb.title'))}</h2><p>${esc(t('onb.lead'))}</p></div></div>
     <ol>${steps}</ol>
     <div class="onb-ft">
-      <div><b>${esc(t('onb.tutorial'))}</b><span>${esc(t('onb.tutorialDesc'))}</span><button class="ghost" data-act="tut">${esc(t('onb.copyTutorial'))}</button></div>
+      <div><b>${esc(t('onb.tutorial'))}</b><span>${esc(t('onb.tutorialDesc'))}</span><a class="ghost" data-act="tut" href="${TUTORIAL_URL}" target="_blank" rel="noopener">${esc(t('onb.copyTutorial'))}</a></div>
       <div><b>${esc(t('onb.demo'))}</b><span>${esc(t('onb.demoDesc'))}</span></div>
     </div>
     <div class="onb-wait"><i class="dot"></i>${esc(t('onb.waiting', { port: P.port }))}</div>
@@ -576,19 +576,26 @@ function reminders() {
 /* 本机服务下载链接：复制到剪贴板（WE 里 navigator.clipboard 不一定可用，退回 execCommand），浏览器里顺带打开 */
 const DL_URL = 'https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip';
 const copyDownload = e => copyText(e, DL_URL);
-async function copyText(e, URL_) {
+/* 复制链接。注意：Wallpaper Engine 转发给壁纸的点击不算"用户手势"，Chromium 会同时拦下
+   execCommand('copy') 和 navigator.clipboard —— 壁纸里复制必然失败。所以：
+   ① 按钮本身是 <a target=_blank> 链接（新版 WE 可能直接交给系统浏览器打开）；
+   ② 同一次点击里先同步尝试 execCommand，再试 clipboard API（不能先 await，否则手势过期）；
+   ③ 都失败就提示手动输入卡片上一直显示的短地址 SHORT_URL。 */
+const SHORT_URL = 'github.com/zkx1234567/deskhud';
+function copyText(e, url) {
   e.stopPropagation();
-  const DL_URL = URL_;
+  const okMsg = url === TUTORIAL_URL ? t('onb.tutCopied') : t('status.copied');
   let ok = false;
-  try { await navigator.clipboard.writeText(DL_URL); ok = true; } catch {}
-  if (!ok) {
-    const ta = document.createElement('textarea'); ta.value = DL_URL; ta.style.cssText = 'position:fixed;opacity:0';
-    document.body.appendChild(ta); ta.select();
-    try { ok = document.execCommand('copy'); } catch {}
-    ta.remove();
-  }
-  toast(ok ? (DL_URL === TUTORIAL_URL ? t('onb.tutCopied') : t('status.copied')) : t('status.copyFail') + DL_URL);
-  if (!window.wallpaperRegisterAudioListener) { try { window.open(DL_URL, '_blank', 'noopener'); } catch {} }
+  const ta = document.createElement('textarea');
+  ta.value = url; ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;user-select:text;-webkit-user-select:text';
+  document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, url.length);
+  try { ok = document.execCommand('copy'); } catch {}
+  ta.remove();
+  if (ok) { toast(okMsg); return; }
+  const fail = () => toast(t('status.copyFail', { url: SHORT_URL }));
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(() => toast(okMsg), fail);
+  else fail();
 }
 
 /* 底栏小贴士轮播 */

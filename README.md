@@ -1,5 +1,7 @@
 # 工位 DeskHUD · 办公桌面壁纸
 
+**⬇ [下载本机服务 Download DeskHUD-Service.zip](https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip)** — 解压后双击 `setup.cmd` / unzip and double-click `setup.cmd`
+
 [中文说明](#中文说明) | [English](#english)
 
 ---
