@@ -683,3 +683,81 @@ body.onboarding #editbtn{display:none}
 .sstat .dot{width:8px;height:8px;border-radius:50%;background:var(--fg3)}
 .sstat .dot.ok{background:#4ad48a;box-shadow:0 0 8px #4ad48a}.sstat .dot.demo{background:#f0b44a}
 body.editing .setbtn{opacity:.35;pointer-events:none}
+
+/* ---------- Agent 面板 v2：图标、头像叠放、分段进度、终端行 ---------- */
+.aico{display:block;width:100%;height:100%;border-radius:28%;box-shadow:0 2px 6px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.18)}
+.p-agents h2 .run{gap:8px}
+.abadge{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 9px 0 3px;border-radius:99px;background:rgba(var(--line),.06);border:1px solid rgba(var(--line),.08);
+  font-size:12px;font-weight:600;color:var(--fg2);letter-spacing:0;transition:.3s}
+.abadge .aico{width:20px;height:20px;filter:grayscale(.85) brightness(.85);opacity:.6;transition:.3s}
+.abadge .bc{min-width:16px;height:16px;padding:0 4px;border-radius:99px;display:grid;place-items:center;font-size:10.5px;background:rgba(var(--line),.1);color:var(--fg3)}
+.abadge.on{color:var(--fg);border-color:rgba(var(--c),.35);background:rgba(var(--c),.10)}
+.abadge.on .aico{filter:none;opacity:1}
+.abadge.on .bc{background:rgb(var(--c));color:#fff}
+.abadge.busy .aico{animation:icoGlow 2s ease-in-out infinite}
+@keyframes icoGlow{50%{box-shadow:0 0 0 3px rgba(var(--c),.28),0 0 14px rgba(var(--c),.7)}}
+
+.projs{gap:14px;height:calc(100% - 40px)}
+.projs.n1{grid-template-columns:1fr}
+.proj{padding:14px 16px 12px;gap:8px;border-radius:18px;isolation:isolate}
+.proj::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 70% at 0% 0%,rgba(var(--c),.16),transparent 60%)}
+.proj.s-working{border-color:rgba(var(--c),.5);box-shadow:0 0 0 1px rgba(var(--c),.18),0 10px 30px -12px rgba(var(--c),.55)}
+.proj.s-working::before{background:radial-gradient(120% 80% at 0% 0%,rgba(var(--c),.26),transparent 62%)}
+.proj.s-working::after{content:"";position:absolute;left:-40%;top:0;height:2px;width:40%;background:linear-gradient(90deg,transparent,rgb(var(--c)),transparent);animation:scan 2.4s linear infinite}
+.proj.s-waiting{border-color:rgba(var(--warn),.4)}
+.proj.s-idle .lead .aico{filter:saturate(.55)}
+.proj .hd{gap:10px}
+.proj .lead{flex:none;width:34px;height:34px;position:relative}
+.proj.s-working .lead::after{content:"";position:absolute;inset:-4px;border-radius:13px;border:2px solid transparent;border-top-color:rgb(var(--c));border-right-color:rgba(var(--c),.4);animation:spin 1.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.proj .nmw{display:flex;flex-direction:column;gap:2px;min-width:0;flex:0 1 auto}
+.proj .hd .nm{font-size:15.5px;font-weight:700;letter-spacing:-.01em;min-width:0}
+.proj .sub{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--fg3);white-space:nowrap}
+.proj .sub b{font-weight:600;color:var(--fg2)}
+.proj.s-working .sub b{color:rgb(var(--ok))}
+.proj.s-waiting .sub b{color:rgb(var(--warn))}
+.proj .sub .st-dot{width:6px;height:6px}
+.stack{display:flex;flex:none;padding-left:6px}
+.stack .mini{position:relative;width:24px;height:24px;margin-left:-6px;border-radius:9px;box-shadow:0 0 0 2px rgba(var(--panel),.9)}
+.stack .mini .st-dot{position:absolute;right:-2px;bottom:-2px;width:8px;height:8px;box-shadow:0 0 0 2px rgba(var(--panel),.95)}
+.proj .ttl{font-size:13.5px;font-weight:600}
+.plan .pb{gap:10px}
+.plan .segs{flex:1;display:flex;gap:3px;height:6px}
+.plan .segs i{flex:1;border-radius:3px;background:rgba(var(--line),.12)}
+.plan .segs i.completed{background:rgb(var(--c))}
+.plan .segs i.in_progress{background:linear-gradient(90deg,rgb(var(--c)),rgba(var(--c),.35),rgb(var(--c)));background-size:200% 100%;animation:segRun 1.6s linear infinite}
+@keyframes segRun{to{background-position:-200% 0}}
+.plan .pn{font:600 11px var(--mono);color:var(--fg2)}
+.plan .st .mk{width:13px;height:13px;margin-top:1px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:800}
+.plan .st.completed .mk{background:rgba(var(--ok),.2);color:rgb(var(--ok))}
+.plan .st.in_progress .mk{border:2px solid rgba(var(--c),.3);border-top-color:rgb(var(--c));animation:spin 1s linear infinite;box-sizing:border-box}
+.plan .st.pending .mk{border:1.5px solid rgba(var(--line),.3);box-sizing:border-box}
+.tool{display:flex;align-items:center;gap:6px;padding:6px 9px;border-radius:9px;background:rgba(0,0,0,.28);border:1px solid rgba(var(--line),.06);box-shadow:inset 3px 0 0 rgba(var(--c),.8)}
+.theme-light .tool{background:rgba(20,30,50,.06)}
+.tool .pr{color:rgb(var(--c));font-size:10px}
+.tool b{flex:none}
+.tool .arg{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg2)}
+.tool .cur{flex:none;width:6px;height:12px;background:rgb(var(--c));animation:blink 1s steps(2) infinite}
+.proj .lasttxt,.proj .others{flex:0 1 auto;min-height:0;overflow:hidden}
+.others div{gap:7px}
+.others .aico{width:15px;height:15px;flex:none;border-radius:5px}
+.others div span{flex:1 1 auto}
+.proj .ft{flex:none;gap:12px;padding-top:7px;border-top:1px dashed rgba(var(--line),.1)}
+.proj .ft span{display:inline-flex;align-items:center;gap:4px}
+.proj .ft svg{width:12px;height:12px;opacity:.75}
+.agempty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:calc(100% - 40px)}
+.agempty .trio{display:flex;gap:10px}
+.agempty .trio .aico{width:34px;height:34px;filter:grayscale(.6);opacity:.7}
+.abadge.has .aico{filter:none;opacity:.95}
+.abadge.has{color:var(--fg)}
+.abadge.has .bc{background:rgba(var(--c),.85);color:#fff}
+.proj .sub .m{display:inline-flex;align-items:center;gap:3px;margin-left:7px;color:var(--fg3);font-variant-numeric:tabular-nums}
+.proj .sub .m svg{width:11px;height:11px;opacity:.8}
+.proj .nmw{flex:1 1 auto}
+.proj .hd > .sp{display:none}
+.run .abadge{color:var(--fg2);font-size:12px}
+.run .abadge.has,.run .abadge.on{color:var(--fg)}
+.run .abadge .bn,.run .abadge .bc{display:inline-grid}
+.proj.s-working .lead::after{inset:-4px;border:2px solid rgba(var(--c),.18);border-top-color:rgb(var(--c));border-radius:12px}
+.run .abadge .bn{color:inherit}

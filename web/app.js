@@ -357,13 +357,39 @@ function renderOffice() {
 /* ---------------- Agent ---------------- */
 const AGENTS = ['claude', 'codex', 'agy'];
 const STATE_RANK = { working: 0, waiting: 1, error: 2, idle: 3 };
+/* Agent 图标：原创的简化标记（不是官方 logo），只用各自的品牌色系区分
+   claude：橙色圆角方块 + 命令提示符与小火花；codex：青绿色方块 + 六角框与光标；agy：蓝紫渐变 + 上升弧线与轨道点 */
+function agentIcon(k) {
+  const id = 'g' + Math.random().toString(36).slice(2, 7);
+  if (k === 'claude') return '<svg class="aico" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="rgb(217,119,87)"/>'
+    + '<path d="M6.2 8.6l3.6 3.4-3.6 3.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<path d="M11.6 16.2h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
+    + '<path d="M17.4 4.6l.75 1.9 1.9.75-1.9.75-.75 1.9-.75-1.9-1.9-.75 1.9-.75z" fill="#ffe7d6"/></svg>';
+  if (k === 'codex') return '<svg class="aico" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="rgb(18,150,120)"/>'
+    + '<path d="M12 4.6l6.4 3.7v7.4L12 19.4l-6.4-3.7V8.3z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" opacity=".9"/>'
+    + '<path d="M9.6 10.2l2.2 1.8-2.2 1.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<path d="M12.9 14h2" stroke="#d6fff3" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  if (k === 'agy') return '<svg class="aico" viewBox="0 0 24 24"><defs><linearGradient id="' + id + '" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="rgb(66,110,245)"/><stop offset="1" stop-color="rgb(150,100,255)"/></linearGradient></defs>'
+    + '<rect width="24" height="24" rx="7" fill="url(#' + id + ')"/>'
+    + '<path d="M6.5 17.5C7.6 11 9.6 6.8 12 6.8s4.4 4.2 5.5 10.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
+    + '<ellipse cx="12" cy="13.2" rx="7.6" ry="2.3" fill="none" stroke="#dfe6ff" stroke-width="1.1" opacity=".75" transform="rotate(-12 12 13.2)"/>'
+    + '<circle cx="18.6" cy="11.4" r="1.4" fill="#fff"/></svg>';
+  return '<svg class="aico" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="rgba(128,128,128,.5)"/></svg>';
+}
+const MICRO = {
+  calls: '<svg viewBox="0 0 16 16"><path d="M10.5 2.5a3.2 3.2 0 0 0-3 4.3L2.8 11.5a1.2 1.2 0 0 0 1.7 1.7l4.7-4.7a3.2 3.2 0 0 0 4.3-3l-1.9 1.9-1.6-.4-.4-1.6z" fill="currentColor"/></svg>',
+  turns: '<svg viewBox="0 0 16 16"><path d="M3 6.5a5 5 0 0 1 9-1.8M13 9.5a5 5 0 0 1-9 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.6 2.2v2.9H9.7M3.4 13.8v-2.9h2.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  time: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 5.6v3.2l2 1.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+};
 function renderAgents() {
   const el = $('#p-agents'), a = S.data && S.data.agents;
   const run = (a && a.running) || {};
-  const runHtml = AGENTS.map(k => `<span class="a-${k} ${run[k] ? 'on' : ''}"><i class="dot"></i>${esc(t('agent.' + k))}</span>`).join('');
-  const head = `<h2>${esc(t('agents.title'))}<span class="sp"></span><span class="run">${runHtml}</span></h2>`;
   const ss = ((a && a.sessions) || []).slice();
-  if (!ss.length) { el.innerHTML = head + `<div class="empty">${esc(t('agents.empty'))}</div>`; return; }
+  const cnt = k => ss.filter(x => x.agent === k).length, busy = k => ss.some(x => x.agent === k && x.state === 'working');
+  const runHtml = AGENTS.map(k => '<span class="abadge a-' + k + ' ' + (run[k] ? 'on' : '') + ' ' + (cnt(k) ? 'has' : '') + ' ' + (busy(k) ? 'busy' : '') + '" title="' + esc(t('agent.' + k)) + ' · ' + esc(run[k] ? t('agents.running') : t('agents.offline')) + '">'
+    + agentIcon(k) + '<span class="bn">' + esc(t('agent.' + k)) + '</span><span class="bc">' + (cnt(k) || (run[k] ? '●' : '–')) + '</span></span>').join('');
+  const head = '<h2>' + esc(t('agents.title')) + '<span class="sp"></span><span class="run">' + runHtml + '</span></h2>';
+  if (!ss.length) { el.innerHTML = head + '<div class="empty agempty"><span class="trio">' + AGENTS.map(agentIcon).join('') + '</span>' + esc(t('agents.empty')) + '</div>'; return; }
   const groups = new Map();
   const GENERIC = /^(web|src|server|client|app|docs?|tools|proto|scripts?|we|build|dist|lib|test|tests|frontend|backend)$/i;
   const projOf = s => { if (!s.cwd) return s.project || s.title || '—'; const parts = String(s.cwd).split(/[\\/]+/).filter(Boolean); let i = parts.length - 1; while (i > 0 && GENERIC.test(parts[i])) i--; return parts[i] || s.project || '—'; };
@@ -372,33 +398,38 @@ function renderAgents() {
     list.sort((x, y) => (STATE_RANK[x.state] ?? 9) - (STATE_RANK[y.state] ?? 9) || new Date(y.updatedAt) - new Date(x.updatedAt));
     return { name, list, top: list[0], upd: Math.max(...list.map(s => +new Date(s.updatedAt) || 0)) };
   }).sort((x, y) => (STATE_RANK[x.top.state] ?? 9) - (STATE_RANK[y.top.state] ?? 9) || y.upd - x.upd).slice(0, 4);
-  el.innerHTML = head + `<div class="projs">${arr.map(projCard).join('')}</div>`;
+  el.innerHTML = head + '<div class="projs n' + arr.length + '">' + arr.map(projCard).join('') + '</div>';
 }
 function projCard(g) {
   const s = g.top, agents = [...new Set(g.list.map(x => x.agent))];
-  const chips = agents.map(k => { const best = g.list.find(x => x.agent === k); return `<span class="chip a-${k}"><i class="st-dot st-${esc(best.state)}"></i>${esc({ claude: 'Claude', codex: 'Codex', agy: 'agy' }[k] || k)}</span>`; }).join('');
+  const stack = agents.map(k => { const best = g.list.find(x => x.agent === k); return '<span class="mini a-' + esc(k) + '" title="' + esc(t('agent.' + k)) + ' · ' + esc(t('state.' + best.state)) + '">' + agentIcon(k) + '<i class="st-dot st-' + esc(best.state) + '"></i></span>'; }).join('');
   const plan = (s.plan || []);
   let planHtml = '';
   if (plan.length) {
-    const done = plan.filter(p => p.status === 'completed').length;
+    const done = plan.filter(p => p.status === 'completed').length, pct = Math.round(done / plan.length * 100);
     const ci = Math.max(0, plan.findIndex(p => p.status !== 'completed'));
     const from = Math.max(0, Math.min(ci - 1, plan.length - 3));
     const vis = plan.slice(from, from + 2);
-    planHtml = `<div class="plan"><div class="pb"><span>${esc(t('agents.plan'))}</span><div class="bar"><i style="width:${(done / plan.length * 100).toFixed(0)}%"></i></div><span>${done}/${plan.length}</span></div>
-      ${vis.map(p => `<div class="st ${esc(p.status)}"><span class="mk">${p.status === 'completed' ? '✓' : p.status === 'in_progress' ? '●' : '○'}</span><span>${esc(p.content)}</span></div>`).join('')}</div>`;
+    const segs = plan.map(p => '<i class="' + esc(p.status) + '"></i>').join('');
+    planHtml = '<div class="plan"><div class="pb"><span class="segs">' + segs + '</span><span class="pn">' + done + '/' + plan.length + '</span></div>'
+      + vis.map(p => '<div class="st ' + esc(p.status) + '"><span class="mk">' + (p.status === 'completed' ? '✓' : p.status === 'in_progress' ? '' : '') + '</span><span>' + esc(p.content) + '</span></div>').join('') + '</div>';
   }
   const lt = String(s.lastTool || '').replace(/^mcp__[^_]+(?:_[^_]+)*?__/, ''), ti = lt.indexOf(':');
-  const tool = lt ? `<div class="tool">› <b>${esc(ti > 0 ? lt.slice(0, ti) : lt)}</b>${esc(ti > 0 ? lt.slice(ti) : '')}</div>` : '';
-  const txt = s.lastText ? `<div class="lasttxt">${esc(s.lastText)}</div>` : '';
-  const others = g.list.slice(1, plan.length ? 1 : 3).map(o => `<div class="a-${esc(o.agent)}"><i class="st-dot st-${esc(o.state)}"></i><span>${esc(t('agent.' + o.agent))} · ${esc(o.title || o.lastText || '')}</span></div>`).join('');
+  const tool = lt ? '<div class="tool"><span class="pr">❯</span><b>' + esc(ti > 0 ? lt.slice(0, ti) : lt) + '</b><span class="arg">' + esc(ti > 0 ? lt.slice(ti + 1) : '') + '</span>' + (s.state === 'working' ? '<span class="cur"></span>' : '') + '</div>' : '';
+  const txt = s.lastText ? '<div class="lasttxt">' + esc(s.lastText) + '</div>' : '';
+  const others = g.list.slice(1, plan.length ? 1 : 3).map(o => '<div class="a-' + esc(o.agent) + '">' + agentIcon(o.agent) + '<span>' + esc(o.title || o.lastText || '') + '</span><i class="st-dot st-' + esc(o.state) + '"></i></div>').join('');
   const d = (new Date(s.updatedAt) - new Date(s.startedAt)) / 6e4;
-  return `<div class="proj a-${esc(s.agent)} ${s.state === 'working' ? 'working' : ''}">
-    <div class="hd"><i class="st-dot st-${esc(s.state)}"></i><span class="nm">${esc(g.name)}</span><span class="sp"></span><span class="chips">${chips}</span></div>
-    <div class="ttl">${esc(String(s.title || '').replace(/^#+\s*/, ''))}</div>
-    ${planHtml}${tool}${txt}
-    ${others ? `<div class="others">${others}</div>` : ''}
-    <div class="ft"><span class="stt">${esc(t('state.' + s.state))} · ${esc(ago(s.updatedAt))}</span><span>${esc(t('agents.toolCalls', { n: s.toolCalls || 0 }))}</span><span>${esc(t('agents.turns', { n: s.turns || 0 }))}</span><span class="sp"></span><span>${isFinite(d) && d > 0 ? esc(t('agents.duration')) + ' ' + esc(dur(d)) : ''}</span></div>
-  </div>`;
+  return '<div class="proj a-' + esc(s.agent) + ' s-' + esc(s.state) + '">'
+    + '<div class="hd"><span class="lead">' + agentIcon(s.agent) + '</span><div class="nmw"><span class="nm">' + esc(g.name) + '</span>'
+    + '<span class="sub"><i class="st-dot st-' + esc(s.state) + '"></i><b>' + esc(t('state.' + s.state)) + '</b> · ' + esc(ago(s.updatedAt))
+    + '<span class="m" title="' + esc(t('agents.toolCalls', { n: s.toolCalls || 0 })) + '">' + MICRO.calls + (s.toolCalls || 0) + '</span>'
+    + '<span class="m" title="' + esc(t('agents.turns', { n: s.turns || 0 })) + '">' + MICRO.turns + (s.turns || 0) + '</span>'
+    + (isFinite(d) && d > 0 ? '<span class="m" title="' + esc(t('agents.duration')) + '">' + MICRO.time + esc(dur(d)) + '</span>' : '') + '</span></div>'
+    + '<span class="sp"></span><span class="stack">' + stack + '</span></div>'
+    + '<div class="ttl">' + esc(String(s.title || '').replace(/^#+\s*/, '')) + '</div>'
+    + planHtml + tool + txt
+    + (others ? '<div class="others">' + others + '</div>' : '')
+    + '</div>';
 }
 
 /* ---------------- 天气 ---------------- */
