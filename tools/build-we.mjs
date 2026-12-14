@@ -45,7 +45,7 @@ const props = {
 };
 // 工坊文案：标题/标签在这里，简介正文在 copy/workshop-description.bbcode；预览 GIF 由 tools/make_gif.py 生成到 we/preview.gif
 // 注意：装进 WE 后 project.json 归用户（他会在编辑器里改文案），以后同步只合并缺失的 properties，不要覆盖这几项
-const pj = { file: 'index.html', type: 'web', title: '工位 DeskHUD · 办公桌面仪表盘 | Office & AI Agent Desktop HUD',
+const pj = { file: 'index.html', type: 'web', title: '桌面办公仪表盘 Desktop Work HUD — 文档预览 · 邮件 · AI Agent 进度 · 日程与系统状态',
   preview: fs.existsSync(path.join(dst, 'preview.gif')) ? 'preview.gif' : 'preview.jpg',
   description: fs.readFileSync(path.join(root, 'copy', 'workshop-description.bbcode'), 'utf8').trim(),
   tags: ['Technology'], general: { supportsaudioprocessing: false, properties: props } };

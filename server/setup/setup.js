@@ -7,7 +7,7 @@ const I18N = {
   zh: { sub: '本机服务设置', lead1: '这里的设置只保存在你自己的电脑上', lead2: '，不会上传到任何地方。邮箱密码只发给你填写的邮件服务器。',
     status: '运行状态', weather: '天气', search: '搜索', city: '城市', lat: '纬度', lon: '经度', cityq: '输入城市名搜索，例如 上海',
     weatherHint: '天气来自 Open-Meteo，免费、无需账号。清空纬度经度即关闭。', mail: '邮箱（IMAP）', host: '服务器', port: '端口', user: '账号', mailbox: '文件夹',
-    pass: '授权码 / 应用专用密码', mailHint: 'QQ、163、Gmail、Outlook 等都要先在邮箱网页版的设置里开启 IMAP，并生成"授权码 / 应用专用密码"，不要填登录密码。DeskHUD 只读取最近邮件的标题，不会改动或发送邮件。',
+    pass: '授权码 / 应用专用密码', mailHint: 'QQ、163、Gmail、Outlook 等都要先在邮箱网页版的设置里开启 IMAP，并生成"授权码 / 应用专用密码"，不要填登录密码。Desktop Work HUD 只读取最近邮件的标题，不会改动或发送邮件。',
     clearPass: '删除已保存的密码', cal: '日历（ICS）', addcal: '＋ 添加日历', calHint: '在 Outlook / Google / 飞书 / 钉钉 / 企业微信日历里找"订阅链接"或"ICS 地址"，以 https:// 或 webcal:// 开头。',
     dirs: '文档目录', dirsHint: '除了 Office 最近使用记录外，额外扫描这些目录里的 Word / Excel / PPT / PDF（每行一个，只看两层）。', save: '保存并应用',
     foot: '卸载：运行安装目录里的 uninstall.cmd。Agent 进度、Office 最近文档、系统状态无需设置，自动读取。',
@@ -18,7 +18,7 @@ const I18N = {
   en: { sub: 'Local service settings', lead1: 'These settings stay on this computer', lead2: ' and are never uploaded. Your mail password is sent only to the mail server you enter.',
     status: 'Status', weather: 'Weather', search: 'Search', city: 'City', lat: 'Latitude', lon: 'Longitude', cityq: 'Search a city, e.g. London',
     weatherHint: 'Weather comes from Open-Meteo — free, no account. Clear latitude/longitude to turn it off.', mail: 'Mail (IMAP)', host: 'Server', port: 'Port', user: 'Account', mailbox: 'Folder',
-    pass: 'App password', mailHint: 'Gmail, Outlook, iCloud, QQ etc. require IMAP to be enabled and an app password to be generated in the web mail settings — do not use your login password. DeskHUD only reads recent subject lines; it never changes or sends mail.',
+    pass: 'App password', mailHint: 'Gmail, Outlook, iCloud, QQ etc. require IMAP to be enabled and an app password to be generated in the web mail settings — do not use your login password. Desktop Work HUD only reads recent subject lines; it never changes or sends mail.',
     clearPass: 'Remove saved password', cal: 'Calendar (ICS)', addcal: '+ Add calendar', calHint: 'In Outlook / Google / iCloud calendar settings, look for the "secret address in iCal format" or "subscribe" link — it starts with https:// or webcal://.',
     dirs: 'Document folders', dirsHint: 'Besides Office’s recent-files list, also scan these folders for Word / Excel / PowerPoint / PDF (one per line, two levels deep).', save: 'Save & apply',
     foot: 'To uninstall, run uninstall.cmd in the install folder. Agent progress, recent Office documents and system stats need no setup.',
@@ -48,14 +48,14 @@ const GUIDES = {
   'imap.gmail.com': {
     zh: { t: 'Gmail 设置步骤', s: [
       '打开 Google 账号的「两步验证」并开启：https://myaccount.google.com/signinoptions/twosv',
-      '打开「应用专用密码」页面：https://myaccount.google.com/apppasswords ，名称随便填（如 DeskHUD），点「创建」',
+      '打开「应用专用密码」页面：https://myaccount.google.com/apppasswords ，名称随便填（如 Desktop Work HUD），点「创建」',
       '复制弹出的 16 位密码（形如 abcd efgh ijkl mnop，带不带空格都行），粘贴到下面的「授权码 / 应用专用密码」',
       '账号填完整 Gmail 地址，服务器 imap.gmail.com，端口 993，点「保存并应用」，上方状态里「邮箱 — 正常」即成功'],
       n: ['Gmail 的 IMAP 现在始终开启，不用另外打开。', '看不到「应用专用密码」：通常是两步验证还没开；公司/学校的 Google Workspace 账号可能被管理员禁用。',
           '在国内使用：本服务直接连接 imap.gmail.com:993，不走系统代理。代理软件需开启 TUN / 虚拟网卡（全局透明）模式，否则会显示采集失败。'] },
     en: { t: 'Gmail setup', s: [
       'Turn on 2-Step Verification for your Google Account: https://myaccount.google.com/signinoptions/twosv',
-      'Open App passwords: https://myaccount.google.com/apppasswords — name it anything (e.g. DeskHUD) and click Create',
+      'Open App passwords: https://myaccount.google.com/apppasswords — name it anything (e.g. Desktop Work HUD) and click Create',
       'Copy the 16-character password (like abcd efgh ijkl mnop — spaces optional) into “App password” below',
       'Account = your full Gmail address, server imap.gmail.com, port 993, then Save & apply. “Mail — OK” in Status means it worked'],
       n: ['IMAP is always on in Gmail now — nothing else to enable.', 'No “App passwords” page? 2-Step Verification is probably off, or your Workspace admin has disabled app passwords.',
@@ -82,8 +82,8 @@ const GUIDES = {
     zh: { t: '阿里企业邮箱设置步骤', s: ['网页版 → 设置 → 客户端设置，开启 IMAP', '若开启了二次验证，生成「三方客户端安全密码」填到下面', '服务器 imap.qiye.aliyun.com，端口 993'], n: [] },
     en: { t: 'Alibaba Mail setup', s: ['Web mail → Settings → Client settings → enable IMAP', 'If 2-step verification is on, generate a third-party client password', 'Server imap.qiye.aliyun.com, port 993'], n: [] } },
   'outlook.office365.com': {
-    zh: { t: 'Outlook / Microsoft 365 说明', s: ['微软已停止 Outlook.com / Hotmail 个人账号用密码登录 IMAP（只允许 OAuth 授权），DeskHUD 暂时无法连接这类账号', '公司的 Microsoft 365 账号也通常禁用了密码登录 IMAP，需要管理员单独开启'], n: [] },
-    en: { t: 'Outlook / Microsoft 365', s: ['Microsoft no longer allows password sign-in to IMAP for Outlook.com / Hotmail personal accounts (OAuth only), so DeskHUD cannot connect to them yet', 'Work Microsoft 365 accounts usually have password IMAP disabled too; your admin would have to allow it'], n: [] } },
+    zh: { t: 'Outlook / Microsoft 365 说明', s: ['微软已停止 Outlook.com / Hotmail 个人账号用密码登录 IMAP（只允许 OAuth 授权），Desktop Work HUD 暂时无法连接这类账号', '公司的 Microsoft 365 账号也通常禁用了密码登录 IMAP，需要管理员单独开启'], n: [] },
+    en: { t: 'Outlook / Microsoft 365', s: ['Microsoft no longer allows password sign-in to IMAP for Outlook.com / Hotmail personal accounts (OAuth only), so Desktop Work HUD cannot connect to them yet', 'Work Microsoft 365 accounts usually have password IMAP disabled too; your admin would have to allow it'], n: [] } },
 };
 function linkify(el, text) {
   text.split(/(https:\/\/[^\s，,）)]+)/).forEach((part, i) => {

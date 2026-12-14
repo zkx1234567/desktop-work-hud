@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DeskHUD Setup</title><link rel="stylesheet" href="/setup/setup.css"></head>
+<title>Desktop Work HUD Setup</title><link rel="stylesheet" href="/setup/setup.css"></head>
 <body><main>
 <div class="langsw" id="langsw"><span>🌐</span><button data-l="zh">中文</button><button data-l="en">English</button></div>
-<header><h1>工位 DeskHUD <small data-i="sub">本机服务设置</small></h1>
+<header><h1>桌面办公仪表盘 <small data-i="sub">本机服务设置</small></h1>
 <p class="lead"><span data-i="lead1">这里的设置只保存在你自己的电脑上</span> (<code id="dir">…</code>\config.local.json)<span data-i="lead2">，不会上传到任何地方。邮箱密码只发给你填写的邮件服务器。</span></p></header>
 
 <section id="status"><h2 data-i="status">运行状态</h2><ul id="st"></ul></section>
@@ -22,7 +22,7 @@
  <div class="grid3"><label class="w2"><span data-i="host">服务器</span><input id="host" placeholder="imap.qq.com"></label><label><span data-i="port">端口</span><input id="port" value="993"></label></div>
  <div class="grid3"><label class="w2"><span data-i="user">账号</span><input id="user" placeholder="name@example.com"></label><label><span data-i="mailbox">文件夹</span><input id="mailbox" value="INBOX"></label></div>
  <label><span data-i="pass">授权码 / 应用专用密码</span><input id="pass" type="password" autocomplete="new-password"></label>
- <p class="hint" data-i="mailHint">QQ、163、Gmail、Outlook 等都要先在邮箱网页版的设置里开启 IMAP，并生成"授权码 / 应用专用密码"，不要填登录密码。DeskHUD 只读取最近邮件的标题，不会改动或发送邮件。</p>
+ <p class="hint" data-i="mailHint">QQ、163、Gmail、Outlook 等都要先在邮箱网页版的设置里开启 IMAP，并生成"授权码 / 应用专用密码"，不要填登录密码。Desktop Work HUD 只读取最近邮件的标题，不会改动或发送邮件。</p>
  <label class="ck"><input type="checkbox" id="clearPass"> <span data-i="clearPass">删除已保存的密码</span></label>
 </section>
 

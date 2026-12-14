@@ -92,7 +92,7 @@ export default async function mail(){
     await once(socket,'secureConnect')
     if(!/^\* OK/i.test((await lines.next()).value.line))throw Error()
     await command('LOGIN '+quote(user)+' '+quote(pass))
-    if(/(?:^|\.)((qq|163|126)\.com)$/i.test(host))await command('ID ("name" "DeskHUD" "version" "1")').catch(()=>{})
+    if(/(?:^|\.)((qq|163|126)\.com)$/i.test(host))await command('ID ("name" "Desktop Work HUD" "version" "1")').catch(()=>{})
     const info=await command('EXAMINE '+quote(mailbox))
     const total=Number(info.find(x=>/ EXISTS$/i.test(x.line))?.line.split(' ')[1]||0)
     async function search(key){

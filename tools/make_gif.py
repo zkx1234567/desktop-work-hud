@@ -17,7 +17,7 @@ img = {n: Image.open(os.path.join(SRC, n + '.png')).convert('RGB') for n in ['da
 
 # (素材, 方形裁切 x, y, 边长, 中文, English)
 SCENES = [
-    ('overview', 0, 0, 0, '工位 DeskHUD · 办公桌面', 'Office desktop HUD for Wallpaper Engine'),
+    ('overview', 0, 0, 0, '桌面办公仪表盘', 'Desktop Work HUD for Wallpaper Engine'),
     ('dark', 140, 20, 480, '工时进度 · 农历节气 · 下班倒计时', 'Workday progress & clock-out countdown'),
     ('dark', 630, 56, 660, 'Office 文档纸页预览', 'Word · Excel · PowerPoint · PDF previews'),
     ('dark', 630, 590, 420, 'AI Agent 进度看板', 'Claude Code · Codex · Antigravity progress'),
@@ -48,7 +48,7 @@ def scene(src, x, y, side, zh, en):
         small = full.resize((S - 16, (S - 16) * 1080 // 1920), Image.LANCZOS)
         bg.paste(small, (8, 52))
         d = ImageDraw.Draw(bg)
-        t = 'DeskHUD'; w = d.textlength(t, font=F_TITLE)
+        t = 'Desktop Work HUD'; w = d.textlength(t, font=F_TITLE)
         d.text(((S - w) / 2, 12), t, font=F_TITLE, fill=(255, 255, 255))
         return caption(bg, zh, en)
     return caption(img[src].crop((x, y, x + side, y + side)).resize((S, S), Image.LANCZOS), zh, en)

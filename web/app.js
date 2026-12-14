@@ -1,4 +1,4 @@
-/* 工位 DeskHUD 前端：取数（本机服务 / 演示数据）→ 渲染各面板 */
+/* 桌面办公仪表盘 前端：取数（本机服务 / 演示数据）→ 渲染各面板 */
 (() => {
 'use strict';
 const qs = new URLSearchParams(location.search);
@@ -90,7 +90,7 @@ function setConn() {
   placeHandles();
 }
 /* 未连接本机服务时的引导卡：连接步骤 + 教程（不显示演示数据） */
-const TUTORIAL_URL = 'https://github.com/zkx1234567/deskhud#readme';
+const TUTORIAL_URL = 'https://github.com/zkx1234567/desktop-work-hud#readme';
 function renderOnboard() {
   const ob = $('#onboard'); ob.dataset.lang = P.lang;
   const steps = [1, 2, 3, 4].map(i => `<li><i>${i}</i><div><b>${esc(t('onb.s' + i))}</b><span>${esc(t('onb.s' + i + 'd'))}</span>${i === 1 ? `<div class="onb-get"><a class="dl" data-act="dl" href="${DL_URL}" target="_blank" rel="noopener">${esc(t('status.copyLink'))}</a><span class="manual">${esc(t('onb.manual'))} <code>${SHORT_URL}</code></span></div>` : ''}</div></li>`).join('');
@@ -574,14 +574,14 @@ function reminders() {
 }
 
 /* 本机服务下载链接：复制到剪贴板（WE 里 navigator.clipboard 不一定可用，退回 execCommand），浏览器里顺带打开 */
-const DL_URL = 'https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip';
+const DL_URL = 'https://github.com/zkx1234567/desktop-work-hud/releases/latest/download/DesktopWorkHUD-Service.zip';
 const copyDownload = e => copyText(e, DL_URL);
 /* 复制链接。注意：Wallpaper Engine 转发给壁纸的点击不算"用户手势"，Chromium 会同时拦下
    execCommand('copy') 和 navigator.clipboard —— 壁纸里复制必然失败。所以：
    ① 按钮本身是 <a target=_blank> 链接（新版 WE 可能直接交给系统浏览器打开）；
    ② 同一次点击里先同步尝试 execCommand，再试 clipboard API（不能先 await，否则手势过期）；
    ③ 都失败就提示手动输入卡片上一直显示的短地址 SHORT_URL。 */
-const SHORT_URL = 'github.com/zkx1234567/deskhud';
+const SHORT_URL = 'github.com/zkx1234567/desktop-work-hud';
 function copyText(e, url) {
   e.stopPropagation();
   const okMsg = url === TUTORIAL_URL ? t('onb.tutCopied') : t('status.copied');

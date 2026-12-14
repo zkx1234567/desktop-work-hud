@@ -1,4 +1,4 @@
-# 工位 DeskHUD · 办公桌面壁纸
+# 桌面办公仪表盘 · Desktop Work HUD
 
 [中文说明](#中文说明) | [English](#english)
 
@@ -9,7 +9,7 @@
 
 ### 这是什么
 
-**工位 DeskHUD** 是一款面向日常办公与开发场景的 **Wallpaper Engine 网页壁纸 + 本机零依赖采集服务**。它把一天中高频查看的信息安静地铺在桌面上，让你切回桌面一眼掌握全局，不再频繁在十几个窗口之间来回切换：
+**桌面办公仪表盘** 是一款面向日常办公与开发场景的 **Wallpaper Engine 网页壁纸 + 本机零依赖采集服务**。它把一天中高频查看的信息安静地铺在桌面上，让你切回桌面一眼掌握全局，不再频繁在十几个窗口之间来回切换：
 
 - **时钟与工作日进度**：时间、农历与二十四节气、上下班进度条、下班倒计时、午休提醒与本周进度
 - **最近文档 · Office 可视化**：自动扫描最近打开的 Word / Excel / PowerPoint / PDF，生成纸页缩略预览（标题与正文摘要、表格前 10×6 格与数值折线、PPT 幻灯片提纲），点击即可用默认程序打开或定位文件
@@ -29,7 +29,7 @@
 
 | 全景桌面 HUD（深色） | 全景桌面 HUD（浅色） |
 |---|---|
-| `![DeskHUD 深色模式全景](./docs/screenshots/hud-dark.png)` | `![DeskHUD 浅色模式全景](./docs/screenshots/hud-light.png)` |
+| `![Desktop Work HUD 深色模式全景](./docs/screenshots/hud-dark.png)` | `![Desktop Work HUD 浅色模式全景](./docs/screenshots/hud-light.png)` |
 
 | Office 文档纸页预览 | Agent 看板与日程待办 |
 |---|---|
@@ -43,7 +43,7 @@
    打开项目里的 `server/` 目录，双击运行 `server/start.cmd`。  
    服务默认监听 `http://127.0.0.1:8996`，首次运行会自动在 `server/data/` 下创建示例 `todo.md` 和 `agenda.json`。
 2. **启用 Wallpaper Engine 壁纸**  
-   在 Wallpaper Engine 中打开或订阅 **工位 DeskHUD** 壁纸，右上角状态变为 **「实时同步」** 即连接成功。
+   在 Wallpaper Engine 中打开或订阅 **桌面办公仪表盘** 壁纸，右上角状态变为 **「实时同步」** 即连接成功。
 3. **浏览器调试预览（可选）**  
    采集服务启动后，也可直接在浏览器访问 `http://127.0.0.1:8996/` 预览完整界面；或运行 `node server/selftest.mjs` 检查各个采集模块是否正常工作。
 
@@ -202,9 +202,9 @@ A：请确认订阅链接返回的是标准 `.ics` 内容，并检查系统时�
 <a id="english"></a>
 ## English
 
-### What Is DeskHUD
+### What Is Desktop Work HUD
 
-**DeskHUD** is a calm, information-dense **Wallpaper Engine web wallpaper + zero-dependency local collector service** built for everyday office work and engineering workflows. Glance at your desktop to check everything that matters without juggling a dozen tabs:
+**Desktop Work HUD** is a calm, information-dense **Wallpaper Engine web wallpaper + zero-dependency local collector service** built for everyday office work and engineering workflows. Glance at your desktop to check everything that matters without juggling a dozen tabs:
 
 - **Clock & Workday Progress**: Live clock, lunar calendar & 24 solar terms, workday progress bar, countdown to clock-out, lunch break indicator, and weekly progress.
 - **Recent Docs & Office Previews**: Scans recent Word, Excel, PowerPoint, and PDF files and renders miniature paper cards—Word headings & excerpts, Excel 10×6 sheet previews with numeric sparklines, and PowerPoint slide outlines. Click any card to open or reveal in Explorer.
@@ -224,7 +224,7 @@ A：请确认订阅链接返回的是标准 `.ics` 内容，并检查系统时�
 
 | Full Desktop HUD (Dark) | Full Desktop HUD (Light) |
 |---|---|
-| `![DeskHUD Dark Mode](./docs/screenshots/hud-dark.png)` | `![DeskHUD Light Mode](./docs/screenshots/hud-light.png)` |
+| `![Desktop Work HUD Dark Mode](./docs/screenshots/hud-dark.png)` | `![Desktop Work HUD Light Mode](./docs/screenshots/hud-light.png)` |
 
 | Office Miniature Cards | Agent Board & Schedule |
 |---|---|
@@ -238,7 +238,7 @@ A：请确认订阅链接返回的是标准 `.ics` 内容，并检查系统时�
    Double-click `server/start.cmd`.  
    The server listens on `http://127.0.0.1:8996` and creates starter `server/data/todo.md` and `server/data/agenda.json` files on first run.
 2. **Apply the wallpaper in Wallpaper Engine**  
-   Open or subscribe to **DeskHUD** in Wallpaper Engine. Once the corner indicator switches to **Live**, real data will stream automatically.
+   Open or subscribe to **Desktop Work HUD** in Wallpaper Engine. Once the corner indicator switches to **Live**, real data will stream automatically.
 3. **Browser preview & self-test (optional)**  
    Open `http://127.0.0.1:8996/` in any browser to preview the HUD directly, or run `node server/selftest.mjs` to test every collector.
 

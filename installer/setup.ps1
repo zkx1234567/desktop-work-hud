@@ -1,9 +1,10 @@
-﻿# 工位 DeskHUD 本机服务安装脚本
+﻿# 桌面办公仪表盘 本机服务安装脚本
 # 做的事：①找本机 Node.js（≥22.13），没有就从 nodejs.org 官方下载便携版并校验 SHA256；
-# ②把采集服务复制到 %LOCALAPPDATA%\DeskHUD；③登录时隐藏启动；④立即启动并打开设置页。
+# ②把采集服务复制到 %LOCALAPPDATA%\DesktopWorkHUD；③登录时隐藏启动；④立即启动并打开设置页。
 # 不需要管理员权限，不改注册表，不装系统服务。卸载：运行安装目录里的 uninstall.cmd。
-param([string]$InstallDir = $(if ($env:DESKHUD_HOME) { $env:DESKHUD_HOME } else { Join-Path $env:LOCALAPPDATA 'DeskHUD' }),
-      [switch]$NoAutostart, [switch]$NoBrowser)
+param([string]$InstallDir = $(if ($env:DESKHUD_HOME) { $env:DESKHUD_HOME } else { Join-Path $env:LOCALAPPDATA 'DesktopWorkHUD' }),
+      [switch]$NoAutostart, [switch]$NoBrowser,
+      [string]$LegacyDir = (Join-Path $env:LOCALAPPDATA 'DeskHUD'))   # 改名前的旧安装位置
 $ErrorActionPreference = 'Stop'
 $ZH = (Get-UICulture).Name -like 'zh*'
 function T($zh, $en) { if ($ZH) { $zh } else { $en } }
@@ -13,7 +14,7 @@ function Say($m, $c = 'Gray') { Write-Host $m -ForegroundColor $c }
 
 $src = Join-Path $PSScriptRoot 'server'
 if (-not (Test-Path (Join-Path $src 'server.mjs'))) { throw (T "找不到 server\server.mjs，请解压完整的安装包后再运行。" "server\server.mjs not found. Unzip the whole package first, then run setup again.") }
-Say (T "`n== 工位 DeskHUD 本机服务安装 ==" "`n== DeskHUD local service setup ==") Cyan
+Say (T "`n== 桌面办公仪表盘 本机服务安装 ==" "`n== Desktop Work HUD local service setup ==") Cyan
 Say (T "安装位置：$InstallDir" "Install folder: $InstallDir")
 New-Item -ItemType Directory -Force $InstallDir | Out-Null
 $serverDir = Join-Path $InstallDir 'server'
@@ -22,6 +23,29 @@ $serverDir = Join-Path $InstallDir 'server'
 $old = Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction SilentlyContinue |
   Where-Object { $_.CommandLine -and $_.CommandLine -like "*$serverDir\server.mjs*" }
 foreach ($p in $old) { Say (T "停止旧的服务进程 $($p.ProcessId)" "Stopping old service process $($p.ProcessId)"); Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue }
+
+# ---------- 1b. 从改名前的旧版（%LOCALAPPDATA%\DeskHUD）迁移 ----------
+# 停掉旧服务、移除旧的登录自启，把设置与待办搬过来；旧文件夹不删，只提示用户可以手动删除
+$legacy = $LegacyDir
+$legacyServer = Join-Path $legacy 'server'
+if (($legacy -ne $InstallDir) -and (Test-Path (Join-Path $legacyServer 'server.mjs'))) {
+  Say (T "发现旧版（工位 DeskHUD）安装：$legacy，正在迁移…" "Found the old DeskHUD install at $legacy, migrating…") Cyan
+  Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandLine -and $_.CommandLine -like "*$legacyServer\server.mjs*" } |
+    ForEach-Object { Say (T "  停止旧版服务进程 $($_.ProcessId)" "  Stopping old service process $($_.ProcessId)"); Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+  $oldLnk = Join-Path ([Environment]::GetFolderPath('Startup')) 'DeskHUD.lnk'
+  # 只删指向这个旧安装的快捷方式
+  $oldTarget = $null; if (Test-Path $oldLnk) { $oldTarget = (New-Object -ComObject WScript.Shell).CreateShortcut($oldLnk).Arguments }
+  if ($oldTarget -and $oldTarget -like "*$legacy\*") { Remove-Item $oldLnk -Force; Say (T "  已移除旧版登录自启" "  Removed the old autostart shortcut") }
+  New-Item -ItemType Directory -Force $serverDir | Out-Null
+  $oldCfg = Join-Path $legacyServer 'config.local.json'
+  if ((Test-Path $oldCfg) -and -not (Test-Path (Join-Path $serverDir 'config.local.json'))) { Copy-Item $oldCfg $serverDir; Say (T "  已迁移设置" "  Settings migrated") Green }
+  $oldData = Join-Path $legacyServer 'data'
+  if ((Test-Path $oldData) -and -not (Test-Path (Join-Path $serverDir 'data'))) { Copy-Item $oldData $serverDir -Recurse; Say (T "  已迁移待办与数据" "  To-dos and data migrated") Green }
+  $oldNode = Join-Path $legacy 'node'
+  if ((Test-Path (Join-Path $oldNode 'node.exe')) -and -not (Test-Path (Join-Path $InstallDir 'node'))) { Copy-Item $oldNode $InstallDir -Recurse }
+  $script:LegacyLeft = $legacy
+}
 
 # ---------- 2. Node.js ----------
 function Test-NodeOk($exe) {
@@ -89,12 +113,12 @@ Say (T "服务文件已复制" "Service files copied") Green
 $vbs = Join-Path $InstallDir 'start-hidden.vbs'
 $q = '""'
 @(
-  "' DeskHUD 隐藏启动（由 setup.ps1 生成）",
+  "' Desktop Work HUD 隐藏启动（由 setup.ps1 生成）",
   'Set sh = CreateObject("WScript.Shell")',
   "sh.CurrentDirectory = `"$serverDir`"",
   "sh.Run `"$q$node$q $q$serverDir\server.mjs$q`", 0, False"
 ) | Set-Content -Path $vbs -Encoding Unicode
-$lnk = Join-Path ([Environment]::GetFolderPath('Startup')) 'DeskHUD.lnk'
+$lnk = Join-Path ([Environment]::GetFolderPath('Startup')) 'DesktopWorkHUD.lnk'
 if ($NoAutostart) { if (Test-Path $lnk) { Remove-Item $lnk } }
 else {
   $sh = New-Object -ComObject WScript.Shell
@@ -102,7 +126,7 @@ else {
   $l.TargetPath = Join-Path $env:SystemRoot 'System32\wscript.exe'
   $l.Arguments = "`"$vbs`""
   $l.WorkingDirectory = $serverDir
-  $l.Description = 'DeskHUD local data service'
+  $l.Description = 'Desktop Work HUD local data service'
   $l.Save()
   Say (T "已设置登录时自动启动（$lnk）" "Will start automatically at sign-in ($lnk)") Green
 }
@@ -120,4 +144,5 @@ if (-not $ok) { throw (T "服务没有在端口 $port 上启动。可能端口�
 Say (T "`n服务已运行：http://127.0.0.1:$port" "`nService running: http://127.0.0.1:$port") Green
 Say (T "壁纸会在几秒内自动连接，显示你的数据。" "The wallpaper will connect automatically within a few seconds.")
 Say (T "下一步：在打开的设置页里填写天气城市、邮箱和日历（都可以跳过）。" "Next: fill in weather city, mail and calendar on the settings page that opens (all optional).")
+if ($script:LegacyLeft) { Say (T "`n旧版文件夹 $($script:LegacyLeft) 已不再使用，设置已迁移，可以手动删除。" "`nThe old folder $($script:LegacyLeft) is no longer used (settings were migrated); you can delete it.") Yellow }
 if (-not $NoBrowser) { Start-Process "http://127.0.0.1:$port/setup" }

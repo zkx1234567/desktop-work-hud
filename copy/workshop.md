@@ -6,9 +6,9 @@
 
 ## 标题 / Title
 
-- **中文标题**：工位 DeskHUD — 办公桌面仪表盘（Office 预览 · AI Agent 看板 · 日程待办）
-- **英文标题**：DeskHUD — Office Productivity Dashboard (Office Previews · AI Agents · Schedule & Tasks)
-- **双语合用标题（推荐）**：工位 DeskHUD · Office & AI Agent Desktop HUD
+- **中文标题**：桌面办公仪表盘 — 办公桌面仪表盘（Office 预览 · AI Agent 看板 · 日程待办）
+- **英文标题**：Desktop Work HUD — Office Productivity Dashboard (Office Previews · AI Agents · Schedule & Tasks)
+- **双语合用标题（推荐）**：桌面办公仪表盘 · Office & AI Agent Desktop HUD
 
 ---
 
@@ -17,10 +17,10 @@
 > 发布时这一段放在简介**第一行**，壁纸的引导卡会让用户来这里复制链接。
 
 [b]⬇ 下载本机服务（显示你自己的数据必需）：[/b]
-https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip
-选中上面的链接复制，粘贴到浏览器地址栏即可下载；解压后双击 setup.cmd。完整教程：https://github.com/zkx1234567/deskhud
+https://github.com/zkx1234567/desktop-work-hud/releases/latest/download/DesktopWorkHUD-Service.zip
+选中上面的链接复制，粘贴到浏览器地址栏即可下载；解压后双击 setup.cmd。完整教程：https://github.com/zkx1234567/desktop-work-hud
 
-工位 DeskHUD 把桌面变成清爽的办公仪表盘，日常信息一屏掌控：
+桌面办公仪表盘 把桌面变成清爽的办公仪表盘，日常信息一屏掌控：
 
 • 工时进度：时钟、农历节气、下班倒计时与午休提醒
 • Office 预览：Word/Excel/PPT/PDF 纸页摘要，点击打开
@@ -37,10 +37,10 @@ https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.z
 ## Workshop Description (English)
 
 [b]⬇ Download the local service (required to show your own data):[/b]
-https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip
-Select and copy the link above, paste it into your browser to download, unzip, then double-click setup.cmd. Full guide: https://github.com/zkx1234567/deskhud
+https://github.com/zkx1234567/desktop-work-hud/releases/latest/download/DesktopWorkHUD-Service.zip
+Select and copy the link above, paste it into your browser to download, unzip, then double-click setup.cmd. Full guide: https://github.com/zkx1234567/desktop-work-hud
 
-Turn your desktop into a calm, all-in-one productivity cockpit. DeskHUD surfaces the tools and updates you check all day in clean translucent cards—no more alt-tabbing across a dozen windows:
+Turn your desktop into a calm, all-in-one productivity cockpit. Desktop Work HUD surfaces the tools and updates you check all day in clean translucent cards—no more alt-tabbing across a dozen windows:
 
 • Workday Pulse: Live clock, lunar calendar & 24 solar terms, shift progress bar, lunch indicator, and clock-out countdown.
 • Office Paper Previews: Miniature cards for recent Word, Excel, PowerPoint, and PDF files—complete with excerpts, 10×6 sheet grids, sparklines, and slide outlines. Click to open instantly.
@@ -66,7 +66,7 @@ Note: Requires the local service for live data; until it is connected the wallpa
   - `Unspecified` / `Utility`
 - **关键词 / Search Keywords**：
   - 中文：`办公`、`桌面仪表盘`、`HUD`、`时钟`、`待办`、`日程`、`天气`、`系统监控`、`番茄钟`、`Office`、`效率`、`AI Agent`
-  - English: `DeskHUD`, `Office`, `Productivity`, `Dashboard`, `HUD`, `Clock`, `Calendar`, `Todo`, `Weather`, `System Monitor`, `Pomodoro`, `Minimal`, `Developer`, `AI Agent`
+  - English: `Desktop Work HUD`, `Office`, `Productivity`, `Dashboard`, `HUD`, `Clock`, `Calendar`, `Todo`, `Weather`, `System Monitor`, `Pomodoro`, `Minimal`, `Developer`, `AI Agent`
 
 ---
 
@@ -74,10 +74,10 @@ Note: Requires the local service for live data; until it is connected the wallpa
 
 壁纸未连接时会显示连接引导（含下载链接与教程按钮）。要显示你自己的 Office 文档、邮件、日历和 Agent 进度，需要装一个只在本机运行的小服务：
 
-1. 下载 **DeskHUD-Service.zip**：https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip （也可以直接从本页简介第一行复制；壁纸里的复制按钮会被 Wallpaper Engine 拦截），解压
-2. 双击 `setup.cmd`：没有 Node.js 时会从 nodejs.org 官方下载便携版并校验 SHA256；装到 `%LOCALAPPDATA%\DeskHUD`，登录自动启动，无需管理员权限
+1. 下载 **DesktopWorkHUD-Service.zip**：https://github.com/zkx1234567/desktop-work-hud/releases/latest/download/DesktopWorkHUD-Service.zip （也可以直接从本页简介第一行复制；壁纸里的复制按钮会被 Wallpaper Engine 拦截），解压
+2. 双击 `setup.cmd`：没有 Node.js 时会从 nodejs.org 官方下载便携版并校验 SHA256；装到 `%LOCALAPPDATA%\DesktopWorkHUD`，登录自动启动，无需管理员权限
 3. 在自动打开的 `http://127.0.0.1:8996/setup` 里按需填写天气城市、邮箱 IMAP 授权码、日历 ICS
 
-服务只监听 127.0.0.1，不上传任何数据；卸载运行 `%LOCALAPPDATA%\DeskHUD\uninstall.cmd`。
+服务只监听 127.0.0.1，不上传任何数据；卸载运行 `%LOCALAPPDATA%\DesktopWorkHUD\uninstall.cmd`。
 
-Until connected, the wallpaper shows a setup guide with download and tutorial buttons. To see your own documents, mail, calendar and agents, download **DeskHUD-Service.zip** from https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip (or copy it from the first line of this description — Wallpaper Engine blocks clipboard access from inside wallpapers), unzip, double-click `setup.cmd`, then fill in the settings page that opens. Local-only (127.0.0.1), no admin rights, uninstall with `%LOCALAPPDATA%\DeskHUD\uninstall.cmd`.
+Until connected, the wallpaper shows a setup guide with download and tutorial buttons. To see your own documents, mail, calendar and agents, download **DesktopWorkHUD-Service.zip** from https://github.com/zkx1234567/desktop-work-hud/releases/latest/download/DesktopWorkHUD-Service.zip (or copy it from the first line of this description — Wallpaper Engine blocks clipboard access from inside wallpapers), unzip, double-click `setup.cmd`, then fill in the settings page that opens. Local-only (127.0.0.1), no admin rights, uninstall with `%LOCALAPPDATA%\DesktopWorkHUD\uninstall.cmd`.

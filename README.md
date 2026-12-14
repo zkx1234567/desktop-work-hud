@@ -1,8 +1,8 @@
-# 工位 DeskHUD · 办公桌面壁纸
+# 桌面办公仪表盘 · Desktop Work HUD
 
-**⬇ [下载本机服务 Download DeskHUD-Service.zip](https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip)** — 解压后双击 `setup.cmd` / unzip and double-click `setup.cmd`
+**⬇ [下载本机服务 Download DesktopWorkHUD-Service.zip](https://github.com/zkx1234567/desktop-work-hud/releases/latest/download/DesktopWorkHUD-Service.zip)** — 解压后双击 `setup.cmd` / unzip and double-click `setup.cmd`
 
-![DeskHUD 功能预览](./docs/preview.gif)
+![Desktop Work HUD 功能预览](./docs/preview.gif)
 
 [中文说明](#中文说明) | [English](#english)
 
@@ -13,7 +13,7 @@
 
 ### 这是什么
 
-**工位 DeskHUD** 是一款面向日常办公与开发场景的 **Wallpaper Engine 网页壁纸 + 本机零依赖采集服务**。它把一天中高频查看的信息安静地铺在桌面上，让你切回桌面一眼掌握全局，不再频繁在十几个窗口之间来回切换：
+**桌面办公仪表盘** 是一款面向日常办公与开发场景的 **Wallpaper Engine 网页壁纸 + 本机零依赖采集服务**。它把一天中高频查看的信息安静地铺在桌面上，让你切回桌面一眼掌握全局，不再频繁在十几个窗口之间来回切换：
 
 - **时钟与工作日进度**：时间、农历与二十四节气、上下班进度条、下班倒计时、午休提醒与本周进度
 - **最近文档 · Office 可视化**：自动扫描最近打开的 Word / Excel / PowerPoint / PDF，生成纸页缩略预览（标题与正文摘要、表格前 10×6 格与数值折线、PPT 幻灯片提纲），点击即可用默认程序打开或定位文件
@@ -33,21 +33,21 @@
 
 | 深色 | 浅色 |
 |---|---|
-| ![DeskHUD 深色](./docs/screenshots/hud-dark.png) | ![DeskHUD 浅色](./docs/screenshots/hud-light.png) |
+| ![Desktop Work HUD 深色](./docs/screenshots/hud-dark.png) | ![Desktop Work HUD 浅色](./docs/screenshots/hud-light.png) |
 
 ---
 
 ### 快速开始（推荐：一键安装）
 
-1. 在 Wallpaper Engine 创意工坊订阅 **工位 DeskHUD** 壁纸。没装本机服务时壁纸显示连接引导。
-   - **获取下载链接**：在 Wallpaper Engine 里右键本壁纸 →「在创意工坊中打开」，简介第一行就是下载链接，选中复制即可（Wallpaper Engine 不允许壁纸自己写剪贴板，所以壁纸里的复制按钮可能无效）。也可以直接在浏览器输入 `github.com/zkx1234567/deskhud`，点本页顶部的下载链接。
-2. 下载 **[DeskHUD-Service.zip](https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip)**，解压后双击 `setup.cmd`：
-   - 本机没有 Node.js 22.13+ 时，从 nodejs.org 官方下载便携版（约 30 MB，连不上时改用 npmmirror 镜像），校验 SHA256 后放到 `%LOCALAPPDATA%\DeskHUD\node`，不改 PATH
-   - 服务装到 `%LOCALAPPDATA%\DeskHUD`，登录时隐藏自启；无需管理员权限，不改注册表
+1. 在 Wallpaper Engine 创意工坊订阅 **桌面办公仪表盘** 壁纸。没装本机服务时壁纸显示连接引导。
+   - **获取下载链接**：在 Wallpaper Engine 里右键本壁纸 →「在创意工坊中打开」，简介第一行就是下载链接，选中复制即可（Wallpaper Engine 不允许壁纸自己写剪贴板，所以壁纸里的复制按钮可能无效）。也可以直接在浏览器输入 `github.com/zkx1234567/desktop-work-hud`，点本页顶部的下载链接。
+2. 下载 **[DesktopWorkHUD-Service.zip](https://github.com/zkx1234567/desktop-work-hud/releases/latest/download/DesktopWorkHUD-Service.zip)**，解压后双击 `setup.cmd`：
+   - 本机没有 Node.js 22.13+ 时，从 nodejs.org 官方下载便携版（约 30 MB，连不上时改用 npmmirror 镜像），校验 SHA256 后放到 `%LOCALAPPDATA%\DesktopWorkHUD\node`，不改 PATH
+   - 服务装到 `%LOCALAPPDATA%\DesktopWorkHUD`，登录时隐藏自启；无需管理员权限，不改注册表
 3. 自动打开设置页 `http://127.0.0.1:8996/setup`，按需填写天气城市、邮箱 IMAP 授权码、日历 ICS（随时可再打开修改）。壁纸 10 秒内切换为「实时同步」。
 
 - **更新**：下载新版重新运行 `setup.cmd`，设置与待办保留
-- **卸载**：运行 `%LOCALAPPDATA%\DeskHUD\uninstall.cmd`（可选保留设置）
+- **卸载**：运行 `%LOCALAPPDATA%\DesktopWorkHUD\uninstall.cmd`（可选保留设置）
 
 ### 从源码运行（开发者）
 
@@ -57,7 +57,7 @@
 
 ### 配置 `server/config.local.json`
 
-> 用一键安装的话，直接在设置页 `http://127.0.0.1:8996/setup` 填写即可，文件位于 `%LOCALAPPDATA%\DeskHUD\server\config.local.json`。下面是手动编辑的说明。
+> 用一键安装的话，直接在设置页 `http://127.0.0.1:8996/setup` 填写即可，文件位于 `%LOCALAPPDATA%\DesktopWorkHUD\server\config.local.json`。下面是手动编辑的说明。
 
 默认配置在 `server/config.json` 中（随仓库保存）。**请勿直接把隐私信息写进 `config.json`**，而是在 `server/` 目录下新建 `config.local.json`；启动时程序会将两份配置深度合并，`config.local.json` 优先覆盖，且已被 `.gitignore` 忽略。
 
@@ -199,9 +199,9 @@ A：请确认订阅链接返回的是标准 `.ics` 内容，并检查系统时�
 <a id="english"></a>
 ## English
 
-### What Is DeskHUD
+### What Is Desktop Work HUD
 
-**DeskHUD** is a calm, information-dense **Wallpaper Engine web wallpaper + zero-dependency local collector service** built for everyday office work and engineering workflows. Glance at your desktop to check everything that matters without juggling a dozen tabs:
+**Desktop Work HUD** is a calm, information-dense **Wallpaper Engine web wallpaper + zero-dependency local collector service** built for everyday office work and engineering workflows. Glance at your desktop to check everything that matters without juggling a dozen tabs:
 
 - **Clock & Workday Progress**: Live clock, lunar calendar & 24 solar terms, workday progress bar, countdown to clock-out, lunch break indicator, and weekly progress.
 - **Recent Docs & Office Previews**: Scans recent Word, Excel, PowerPoint, and PDF files and renders miniature paper cards—Word headings & excerpts, Excel 10×6 sheet previews with numeric sparklines, and PowerPoint slide outlines. Click any card to open or reveal in Explorer.
@@ -221,21 +221,21 @@ A：请确认订阅链接返回的是标准 `.ics` 内容，并检查系统时�
 
 | Dark | Light |
 |---|---|
-| ![DeskHUD dark](./docs/screenshots/hud-dark.png) | ![DeskHUD light](./docs/screenshots/hud-light.png) |
+| ![Desktop Work HUD dark](./docs/screenshots/hud-dark.png) | ![Desktop Work HUD light](./docs/screenshots/hud-light.png) |
 
 ---
 
 ### Quick Start (one-click install)
 
-1. Subscribe to **DeskHUD** on the Wallpaper Engine Workshop. Until the local service is connected it shows a setup guide.
-   - **Getting the link**: right-click the wallpaper in Wallpaper Engine → “Open in Workshop”; the first line of the description is the download link — select and copy it (Wallpaper Engine does not let wallpapers write to the clipboard, so the copy button inside the wallpaper may not work). Or type `github.com/zkx1234567/deskhud` into your browser and use the download link at the top.
-2. Download **[DeskHUD-Service.zip](https://github.com/zkx1234567/deskhud/releases/latest/download/DeskHUD-Service.zip)**, unzip, and double-click `setup.cmd`:
-   - If Node.js 22.13+ is missing, a portable build is downloaded from nodejs.org (npmmirror as fallback), SHA256-verified, and kept in `%LOCALAPPDATA%\DeskHUD\node` (PATH untouched)
-   - The service installs into `%LOCALAPPDATA%\DeskHUD` and starts hidden at login — no admin rights, no registry changes
+1. Subscribe to **Desktop Work HUD** on the Wallpaper Engine Workshop. Until the local service is connected it shows a setup guide.
+   - **Getting the link**: right-click the wallpaper in Wallpaper Engine → “Open in Workshop”; the first line of the description is the download link — select and copy it (Wallpaper Engine does not let wallpapers write to the clipboard, so the copy button inside the wallpaper may not work). Or type `github.com/zkx1234567/desktop-work-hud` into your browser and use the download link at the top.
+2. Download **[DesktopWorkHUD-Service.zip](https://github.com/zkx1234567/desktop-work-hud/releases/latest/download/DesktopWorkHUD-Service.zip)**, unzip, and double-click `setup.cmd`:
+   - If Node.js 22.13+ is missing, a portable build is downloaded from nodejs.org (npmmirror as fallback), SHA256-verified, and kept in `%LOCALAPPDATA%\DesktopWorkHUD\node` (PATH untouched)
+   - The service installs into `%LOCALAPPDATA%\DesktopWorkHUD` and starts hidden at login — no admin rights, no registry changes
 3. The settings page `http://127.0.0.1:8996/setup` opens: enter weather city, IMAP app password and ICS feeds as needed. The wallpaper switches to **Live** within 10 seconds.
 
 - **Update**: run the new `setup.cmd`; settings and to-dos are kept
-- **Uninstall**: run `%LOCALAPPDATA%\DeskHUD\uninstall.cmd`
+- **Uninstall**: run `%LOCALAPPDATA%\DesktopWorkHUD\uninstall.cmd`
 
 ### Run from source (developers)
 
@@ -245,7 +245,7 @@ Requires Node.js 22.13+. Run `server/start.cmd` (preview at `http://127.0.0.1:89
 
 ### Configuring `server/config.local.json`
 
-> With the one-click install, just use the settings page `http://127.0.0.1:8996/setup`; the file lives at `%LOCALAPPDATA%\DeskHUD\server\config.local.json`. Manual editing is described below.
+> With the one-click install, just use the settings page `http://127.0.0.1:8996/setup`; the file lives at `%LOCALAPPDATA%\DesktopWorkHUD\server\config.local.json`. Manual editing is described below.
 
 Default settings live in `server/config.json`. Keep your personal credentials in a separate **`server/config.local.json`** file (deep-merged at startup and excluded via `.gitignore`):
 

@@ -188,5 +188,5 @@ server.on('error',()=>{console.error('服务启动失败，请检查端口');pro
 server.listen(config.port,'127.0.0.1',()=>{
   for(const key of Object.keys(collectors))schedule(key)
   setInterval(()=>broadcast(': ping\n\n'),20000)
-  console.log('DeskHUD http://127.0.0.1:'+server.address().port)
+  console.log('Desktop Work HUD http://127.0.0.1:'+server.address().port)
 })
